@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hành Trình Đổi Mới (1982–1996) | Web Game Trắc Nghiệm VNR202</title>
-  <meta name="description" content="Web game trắc nghiệm chuyên sâu mức Khó thường & Siêu khó về bước đột phá đổi mới kinh tế (1982–1986), Đại hội VI và công cuộc thoát khủng hoảng (1986–1996)." />
+  <title>VNR202! | Chiến dịch lịch sử</title>
+  <meta name="description" content="VNR202! — trò chơi lịch sử nhiều người với ba vòng chiến dịch." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -21,11 +21,18 @@
       <div class="brand" id="btnHome" role="button" tabindex="0" title="Về màn hình chính">
         <div class="brand-badge">VNR202</div>
         <div class="brand-text">
-          <span class="brand-title">HÀNH TRÌNH ĐỔI MỚI</span>
-          <span class="brand-sub">1982 – 1996 • Giải mã khủng hoảng</span>
+          <div class="brand-title-row">
+            <span class="brand-title">VNR202! • CHIẾN DỊCH LỊCH SỬ</span>
+            <button type="button" class="btn btn-primary btn-sm header-create-room" id="btnCreateRoom">＋ Tạo phòng mới</button>
+          </div>
+          <span class="brand-sub">Ba vòng chơi • Phòng nhiều người</span>
         </div>
       </div>
       <div class="topbar-actions">
+        <div class="sound-controls">
+          <button class="btn btn-ghost btn-sm" id="btnSoundToggle" type="button" aria-pressed="true" title="Tắt âm thanh trò chơi">🔊 Âm thanh</button>
+          <label class="sound-volume-control" for="soundVolume" title="Âm lượng nhạc và hiệu ứng">Âm lượng <input id="soundVolume" type="range" min="0" max="100" value="70" aria-label="Âm lượng nhạc và hiệu ứng" /><span id="soundVolumeValue">70%</span></label>
+        </div>
         <button class="btn btn-ghost btn-sm" id="btnReference" type="button">
           <span class="icon">📊</span> Cẩm nang Số liệu &amp; Mốc lịch sử
         </button>
@@ -34,59 +41,36 @@
 
     <!-- SCREEN 1: LOBBY -->
     <main id="screenLobby" class="screen active">
-      <section class="hero-card">
-        <div class="hero-eyebrow">TRẮC NGHIỆM CHUYÊN SÂU • KHÓ THƯỜNG &amp; SIÊU KHÓ</div>
-        <h1 class="hero-title">
-          Từ Bước Đột Phá Kinh Tế (1982–1986)<br />
-          Đến Công Cuộc Thoát Khủng Hoảng (1986–1996)
-        </h1>
-        <p class="hero-desc">
-          Hệ thống 30 câu hỏi phân tầng <strong>Khó thường &amp; Siêu khó</strong> chuẩn <strong>Giáo trình Lịch sử Đảng Cộng sản Việt Nam</strong> kết hợp số liệu <strong>Tổng cục Thống kê (GSO)</strong>, được lồng ghép trực tiếp qua <strong>3 vòng chơi liên hoàn</strong>!
-        </p>
+      <section class="hero-card game-home">
+        <div class="game-logo">VNR202<span>!</span></div>
+        <div class="game-tagline">CHIẾN DỊCH LỊCH SỬ • 3 VÒNG CHƠI</div>
+        <h1 class="hero-title">Tham gia phòng chơi</h1>
+        <p class="hero-desc">Nhập mã phòng để tham gia cùng mọi người. Chủ phòng tạo mã/QR, chờ người chơi vào rồi bắt đầu và theo dõi bảng xếp hạng.</p>
 
         <div class="lobby-grid">
           <!-- Left: Campaign Intro & Start -->
           <div class="lobby-panel">
-            <div class="form-group">
-              <label for="playerName" class="form-label">Tên hiển thị trong phòng</label>
-              <input
-                type="text"
-                id="playerName"
-                class="text-input"
-                placeholder="VD: Nhóm 3 - K18 hoặc tên của bạn..."
-                maxlength="32"
-              />
-            </div>
-
-            <div class="form-group character-choice">
-              <span class="form-label">Chọn nhân vật trước khi vào phòng</span>
-              <div class="character-picker">
-                <label class="character-option" for="characterVN">
-                  <input type="radio" name="playerCharacter" id="characterVN" value="vn" checked />
-                  <span class="character-art vietnam">🪖</span>
-                  <span><strong>Chiến sĩ Việt Nam</strong><small>Áo xanh • người chơi</small></span>
-                </label>
-                <label class="character-option" for="characterUS">
-                  <input type="radio" name="playerCharacter" id="characterUS" value="us" />
-                  <span class="character-art american">🪖</span>
-                  <span><strong>Lính Mỹ</strong><small>Quân phục cát • người chơi</small></span>
-                </label>
+            <div class="side-box room-box join-card">
+              <label for="roomCodeInput" class="form-label">Nhập mã phòng</label>
+              <input id="roomCodeInput" class="text-input pin-input" maxlength="6" placeholder="123 456" aria-label="Mã phòng" />
+              <div class="player-entry-fields">
+                <label for="playerName" class="form-label">Tên người chơi</label>
+                <input type="text" id="playerName" class="text-input" placeholder="Nhập tên của bạn" maxlength="32" />
+                <div class="form-group character-choice hidden" id="characterChoiceGroup">
+                  <span class="form-label">Chọn nhân vật</span>
+                  <div class="character-picker">
+                    <label class="character-option" for="characterVN"><input type="radio" name="playerCharacter" id="characterVN" value="vn" checked /><span class="character-art vietnam">🪖</span><span><strong>Bộ đội Việt Nam</strong></span></label>
+                    <label class="character-option" for="characterMedic"><input type="radio" name="playerCharacter" id="characterMedic" value="medic" /><span class="character-art vietnam">🩺</span><span><strong>Quân y Việt Nam</strong></span></label>
+                    <label class="character-option" for="characterScout"><input type="radio" name="playerCharacter" id="characterScout" value="scout" /><span class="character-art vietnam">🧭</span><span><strong>Trinh sát Việt Nam</strong></span></label>
+                    <label class="character-option" for="characterUS"><input type="radio" name="playerCharacter" id="characterUS" value="us" /><span class="character-art american">🪖</span><span><strong>Lính Mỹ</strong></span></label>
+                    <label class="character-option" for="characterPilot"><input type="radio" name="playerCharacter" id="characterPilot" value="pilot" /><span class="character-art american">🧑‍✈️</span><span><strong>Phi công Mỹ</strong></span></label>
+                    <label class="character-option" for="characterMedicUS"><input type="radio" name="playerCharacter" id="characterMedicUS" value="medic-us" /><span class="character-art american">➕</span><span><strong>Quân y Mỹ</strong></span></label>
+                  </div>
+                </div>
               </div>
-            </div>
-
-            <div class="side-box room-box">
-              <h2 class="side-title">🏁 Tạo phòng thi đấu</h2>
-              <ol class="room-howto">
-                <li>Chủ phòng bấm tạo phòng.</li>
-                <li>Chia sẻ QR hoặc mã 6 ký tự.</li>
-                <li>Người chơi mở link, nhập tên, chọn nhân vật rồi vào phòng.</li>
-                <li>Chủ phòng bắt đầu khi mọi người đã có mặt.</li>
-              </ol>
-              <button type="button" class="btn btn-primary btn-block" id="btnCreateRoom">＋ Tạo phòng chờ</button>
-              <div class="room-join-row">
-                <input id="roomCodeInput" class="text-input" maxlength="6" placeholder="Nhập mã phòng" aria-label="Mã phòng" />
-                <button type="button" class="btn btn-secondary" id="btnJoinRoom">Vào phòng</button>
-              </div>
+              <button type="button" class="btn btn-secondary btn-block" id="btnCheckRoom">Tham gia</button>
+              <button type="button" class="btn join-button btn-block hidden" id="btnJoinRoom">Vào sảnh chờ</button>
+              <p class="join-helper">Kiểm tra mã thành công để chọn tên, nhân vật rồi vào sảnh chờ.</p>
               <div id="roomLobbyCard" class="room-lobby-card hidden">
                 <div class="room-code-line">MÃ PHÒNG <strong id="roomCodeDisplay"></strong></div>
                 <img id="roomQr" class="room-qr" alt="Mã QR vào phòng" />
@@ -94,7 +78,11 @@
                 <p id="roomNetworkHint" class="room-network-hint"></p>
                 <h3>Phòng chờ • thành viên đã vào</h3>
                 <ol id="roomLobbyPlayers" class="room-player-list"></ol>
-                <button type="button" class="btn btn-primary btn-block" id="btnStartRoom">Bắt đầu thi đua</button>
+                <h3 id="roomObserverTitle" class="hidden">Bảng xếp hạng trực tiếp</h3>
+                <p id="roomObserverStatus" class="room-network-hint hidden"></p>
+                <div id="roomObserverBoard" class="room-leaderboard hidden"></div>
+                <button type="button" class="btn btn-primary btn-block" id="btnStartRoom">Bắt đầu trò chơi</button>
+                <button type="button" class="btn btn-ghost btn-block" id="btnLeaveRoom">Thoát phòng &amp; nhập mã khác</button>
               </div>
               <p id="roomLobbyMessage" class="room-network-hint" aria-live="polite"></p>
             </div>
@@ -117,7 +105,7 @@
                   <div class="mg-icon">🕳️</div>
                   <div class="mg-info">
                     <div class="mg-title">Vòng 2: Địa đạo Việt Nam – Mỹ</div>
-                    <div class="mg-desc">Mê cung địa đạo 17×17; lính Mỹ truy đuổi phía sau. Về đích sớm để lấy nhiều điểm hơn.</div>
+                    <div class="mg-desc">Mê cung địa đạo 17×17; có 3 mạng, lính Mỹ xuất hiện sau 5 bước. Trả lời đúng chốt để nhận thêm điểm.</div>
                   </div>
                 </div>
 
@@ -131,10 +119,7 @@
               </div>
             </div>
 
-            <button type="button" id="btnStartCampaign" class="btn btn-primary btn-lg btn-block">
-              <span>🚀 Bắt đầu Chiến dịch Đổi Mới</span>
-              <span class="arrow">→</span>
-            </button>
+            <button type="button" id="btnStartCampaign" class="btn btn-ghost btn-block"><span>🎮 Chơi thử không cần phòng</span><span class="arrow">→</span></button>
           </div>
 
           <!-- Right: Rules & Leaderboard -->
@@ -148,11 +133,11 @@
                 </li>
                 <li>
                   <span class="rule-dot"></span>
-                  <span><strong>Vòng 2 (Địa đạo 17×17):</strong> Lính Việt Nam tìm cửa thoát, lính Mỹ bám đuổi. Hạng 1 nhận <code>1000 điểm</code>, mỗi hạng sau giảm <code>5 điểm</code>.</span>
+                  <span><strong>Vòng 2 (3 phút):</strong> Lính Việt Nam tìm cửa thoát; lính Mỹ bám đuổi và bắn khi thấy đường. Bị bắn hoặc hết giờ thì lượt chơi kết thúc.</span>
                 </li>
                 <li>
                   <span class="rule-dot"></span>
-                  <span><strong>Vòng 3 (Ghép hình 3×3):</strong> Ghép đủ ảnh và trả lời đúng nhận <code>900 điểm</code>; mỗi hạng sau giảm <code>5 điểm</code>.</span>
+                  <span><strong>Vòng 3 (5 phút):</strong> Ghép ảnh 3×3 và đoán đúng nhận <code>900 điểm</code>; hết giờ thì kết thúc vòng, mỗi hạng sau giảm <code>5 điểm</code>.</span>
                 </li>
               </ul>
             </div>
@@ -170,6 +155,24 @@
         </div>
       </section>
     </main>
+
+  <!-- INTRO: briefings appear before each playable round. -->
+  <main id="screenBriefing" class="screen">
+    <section class="mg-shell briefing-shell">
+      <div class="briefing-card">
+        <span class="badge badge-diff super_hard" id="briefingRound">VÒNG 1 / 3</span>
+        <div class="briefing-emblem" id="briefingEmblem" aria-hidden="true">🚀</div>
+        <h1 class="mg-heading" id="briefingTitle">Phòng không</h1>
+        <p class="briefing-description" id="briefingDescription"></p>
+        <div class="briefing-facts">
+          <div><strong>Mục tiêu</strong><span id="briefingGoal"></span></div>
+          <div><strong>Điều khiển</strong><span id="briefingControls"></span></div>
+          <div><strong>Điểm &amp; câu hỏi</strong><span id="briefingReward"></span></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-block briefing-start" id="btnBriefingStart">Bắt đầu vòng chơi →</button>
+      </div>
+    </section>
+  </main>
 
   <!-- SCREEN 4: VÒNG 1 - PHÒNG KHÔNG (3 PHÚT, 68 B-52) -->
   <main id="screenB52" class="screen">
@@ -216,6 +219,11 @@
         </div>
       </div>
 
+      <div class="side-box room-score-box hidden" id="b52RoomScoreBox">
+        <h2 class="side-title">🏆 Bảng xếp hạng phòng • Vòng 1</h2>
+        <div id="b52RoomLeaderboard" class="room-leaderboard"></div>
+      </div>
+
       <div class="b52-controls">
         <div class="aim-control">
           <label for="b52AngleRange">Chỉnh góc bắn (<span id="b52AngleVal">90°</span>):</label>
@@ -232,7 +240,7 @@
   </main>
 
   <!-- SCREEN 5: MINIGAME 2 - ĐÀO HẦM ĐỂ THOÁT -->
-  <main id="screenMaze" class="screen">
+  <main id="screenMaze" class="screen maze-screen">
     <section class="mg-shell">
       <div class="mg-topbar">
         <div>
@@ -241,6 +249,10 @@
         </div>
         <div class="mg-hud-pills">
           <div class="hud-pill">
+            <span class="hud-label">Thời gian còn</span>
+            <span class="hud-value accent-gold" id="mazeTimer">03:00</span>
+          </div>
+          <div class="hud-pill">
             <span class="hud-label">Số bước đã đi</span>
             <span class="hud-value" id="mazeSteps">0</span>
           </div>
@@ -248,13 +260,52 @@
             <span class="hud-label">Chốt câu hỏi đã mở</span>
             <span class="hud-value accent-gold" id="mazeGates">0</span>
           </div>
+          <div class="hud-pill">
+            <span class="hud-label">Điểm thưởng câu hỏi</span>
+            <span class="hud-value accent-gold" id="mazeBonusScore">0</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">Mạng</span>
+            <span class="hud-value" id="mazeLives" aria-label="3 mạng">❤️❤️❤️</span>
+          </div>
           <button type="button" class="btn btn-secondary btn-sm" id="btnMazeReset">🔄 Tạo lại mê cung</button>
         </div>
       </div>
 
       <div class="maze-layout">
         <div class="maze-board-wrap">
-          <div id="mazeGrid" class="maze-grid" aria-label="Mê cung địa đạo 17 nhân 17"></div>
+          <div class="maze-world maze-cutaway-world">
+            <svg class="maze-scene-art" viewBox="0 0 1120 1024" preserveAspectRatio="none" role="img" aria-label="Rừng nhiệt đới và địa đạo thời chiến nhìn cắt ngang">
+              <defs>
+                <linearGradient id="jungle-sky" x2="0" y2="1"><stop stop-color="#92b7aa"/><stop offset=".68" stop-color="#d7d1a7"/><stop offset="1" stop-color="#89936c"/></linearGradient>
+                <linearGradient id="jungle-soil" x2="0" y2="1"><stop stop-color="#765037"/><stop offset=".3" stop-color="#895b3a"/><stop offset="1" stop-color="#493023"/></linearGradient>
+                <radialGradient id="jungle-lamp"><stop stop-color="#ffd779" stop-opacity=".6"/><stop offset="1" stop-color="#ffd779" stop-opacity="0"/></radialGradient>
+                <pattern id="soil-speckle" width="46" height="40" patternUnits="userSpaceOnUse"><circle cx="8" cy="11" r="1.5" fill="#d5a06c" opacity=".35"/><circle cx="34" cy="29" r="1.2" fill="#261a13" opacity=".45"/><path d="m18 35 6-2m10-23 5 1" stroke="#e2b27c" stroke-opacity=".16" stroke-width="2"/></pattern>
+              </defs>
+              <rect width="1120" height="255" fill="url(#jungle-sky)"/>
+              <path d="M0 116Q180 76 340 116t327-5 453-11v120H0Z" fill="#a3b17c"/><path d="M0 165q184-38 352 1t354-8 414-8v94H0Z" fill="#71845c" opacity=".78"/>
+              <g fill="#29402d"><path d="M0 0h156l-25 20 27 18-35 9 19 25-40-7-17 31-19-29-38 5 12-28L0 31zm1120 0H972l19 21-26 19 36 8-12 25 41-7 14 31 20-27 35 3-9-27 30-18z"/><circle cx="174" cy="74" r="37"/><circle cx="944" cy="67" r="36"/></g>
+              <g fill="none" stroke="#34432e" stroke-linecap="round"><path d="M46 0q-8 100 18 215M112 0q4 92 43 205M1054 0q-16 102-53 213M1094 0q-8 100-25 203" stroke-width="16"/><path d="m67 44-42-31m48 59 52-45m-20 59 43 6m-89 15-50-25m987 12 51-43m-72 62-54-34m61 65 56-39" stroke-width="7"/><path d="M8 58q43-43 85-5m-49 18q51-49 108-10m-79 27q43-45 87-11m817-25q45-44 88-5m-56 33q40-43 91-20" stroke-width="5"/></g>
+              <!-- Heli silhouettes and soldiers with rifles are drawn as scene elements. -->
+              <g transform="translate(616 61)" fill="#52614d" stroke="#303c31" stroke-width="4" stroke-linejoin="round"><path d="M-48 46q10-27 46-29l27 8 31 7 29 15-4 8-43-4-17 22h-50l-13-13-25-3z"/><path d="m-3 18-19-15 54 1 25 15M-20 1h104M24 0v-17" fill="none"/><circle cx="-17" cy="78" r="6"/><circle cx="31" cy="78" r="6"/></g>
+              <g transform="translate(850 86) scale(.64)" fill="#495846" stroke="#303c31" stroke-width="5" stroke-linejoin="round"><path d="M-48 46q10-27 46-29l27 8 31 7 29 15-4 8-43-4-17 22h-50l-13-13-25-3z"/><path d="m-3 18-19-15 54 1 25 15M-20 1h104M24 0v-17" fill="none"/></g>
+              <g stroke="#29352c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(270 163)" fill="#566549"><path d="m-16 48 32 0 11 44h-54z"/><circle cy="34" r="15" fill="#bd9368"/><path d="M-18 30q18-25 36 0l-4 5h-30z" fill="#35452f"/><path d="m-12 89-13 38m38-38 10 38M5 57l32 19m-2-2 36-13" fill="none"/><path d="M28 71 76 59" stroke="#352f25" stroke-width="8"/></g><g transform="translate(818 164)" fill="#63573f"><path d="m-16 48 32 0 11 44h-54z"/><circle cy="34" r="15" fill="#bd9368"/><path d="M-18 30q18-25 36 0l-4 5h-30z" fill="#403f32"/><path d="m-12 89-13 38m38-38 10 38M5 57l37 19m-2-2 38-13" fill="none"/><path d="M30 71 79 59" stroke="#352f25" stroke-width="8"/></g></g>
+              <path d="M0 218q167 20 329 2t328 7 463-12v52H0z" fill="#60503a"/><path d="M0 220q167 20 329 2t328 7 463-12" fill="none" stroke="#c7a269" stroke-width="12"/>
+              <rect y="258" width="1120" height="766" fill="url(#jungle-soil)"/><rect y="258" width="1120" height="766" fill="url(#soil-speckle)"/>
+              <g aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M194 257h86v30h-86z" fill="#30251d" stroke="#493321" stroke-width="7"/>
+                <path d="M205 259v65m64-65v65M205 270h64m-64 12h64m-64 12h64m-64 12h64m-64 12h64" stroke="#d0a66b" stroke-width="5"/>
+                <path d="M196 256h82" stroke="#dbc18a" stroke-width="8"/>
+              </g>
+              <path d="M0 270q100 9 182 0t190 4 210-1 202 5 190-7 146 5" fill="none" stroke="#37271e" stroke-width="18" opacity=".65"/>
+              <g fill="none" stroke="#39291f" stroke-linecap="round" stroke-width="7" opacity=".82"><path d="M91 236q8 65-21 103t-8 76m35-91q32 26 25 60m130-146q-14 62 14 104t-10 71m62-163q-8 52-48 72m782-88q-12 58 18 93t3 55m-96-147q7 44-24 69t-17 53M709 243q-5 42 18 62t8 50"/><path d="m96 290-38 23m164-21 34 29m758-34 34 25m-86 18 31 25" stroke-width="4"/></g>
+              <g><ellipse cx="243" cy="388" rx="90" ry="65" fill="url(#jungle-lamp)"/><ellipse cx="688" cy="379" rx="86" ry="60" fill="url(#jungle-lamp)"/><ellipse cx="1000" cy="495" rx="78" ry="58" fill="url(#jungle-lamp)"/><g fill="#e8c477" stroke="#593d24" stroke-width="4"><path d="M237 348h18v37q-9 14-18 0zM681 337h18v37q-9 14-18 0zM993 456h18v37q-9 14-18 0z"/></g><g fill="none" stroke="#d8bb78" stroke-width="4"><path d="M234 348q12-14 24 0m-12-9v9M678 337q12-14 24 0m-12-9v9M990 456q12-14 24 0m-12-9v9"/></g></g>
+              <g fill="#38271d" stroke="#ad8055" stroke-width="5"><path d="m31 429 23-9 18 12-12 17-25-3zm162 320 19-10 21 13-16 18-26-4zm844-276 20-8 18 12-12 17-26-6zM91 887l17-12 24 9-11 20-25-2z"/></g>
+            </svg>
+            <div class="maze-grid-frame">
+              <div id="mazeGrid" class="maze-grid" aria-label="Mê cung địa đạo 17 nhân 17"></div>
+            </div>
+          </div>
           <div class="b52-overlay hidden" id="mazeOverlay">
             <div class="overlay-box">
               <h2 id="mazeOverlayTitle">Kết quả</h2>
@@ -279,8 +330,8 @@
             <p class="empty-note" id="mazeRoleHint">Chọn nhân vật ở menu. Tìm cửa thoát qua mê cung trong khi đối phương truy đuổi phía sau.</p>
             <ul class="rule-list">
               <li><span class="rule-dot"></span><span><strong>Nhân vật:</strong> Chọn chiến sĩ Việt Nam hoặc lính Mỹ ở menu trước khi vào phòng.</span></li>
-              <li><span class="rule-dot"></span><span><strong>Truy binh:</strong> Nhân vật phe đối phương lần theo bạn; mỗi lượt bạn đi, họ tiến một ô.</span></li>
-              <li><span class="rule-dot"></span><span><strong>❓ Ô Câu hỏi:</strong> Chặn đường hầm. Trả lời <strong>ĐÚNG</strong> để phá chốt đi qua; trả lời <strong>SAI</strong> bạn phải đứng tại chỗ (địch vẫn tiến 1 bước!).</span></li>
+              <li><span class="rule-dot"></span><span><strong>Truy binh:</strong> Một lính Mỹ xuất hiện từ cầu thang sau 5 bước. Bạn có 3 mạng; hết mạng hoặc hết 3 phút thì sang vòng kế tiếp.</span></li>
+              <li><span class="rule-dot"></span><span><strong>❓ Ô câu hỏi:</strong> Trả lời <strong>ĐÚNG</strong> để mở chốt và nhận thêm <strong>100 điểm</strong>; trả lời sai thì chốt vẫn khóa.</span></li>
               <li><span class="rule-dot"></span><span><strong>Điểm thi đua:</strong> Về đích hạng nhất nhận <strong>1000 điểm</strong>; mỗi hạng kế tiếp giảm <strong>5 điểm</strong>.</span></li>
             </ul>
           </div>
@@ -305,6 +356,21 @@
     </section>
   </main>
 
+  <!-- LIVE ROOM LEADERBOARD shown to players after their third round. -->
+  <main id="screenRoomLeaderboard" class="screen">
+    <section class="mg-shell room-results-shell">
+      <div class="room-results-card">
+        <span class="badge badge-diff super_hard" id="roomResultsBadge">BẢNG XẾP HẠNG PHÒNG</span>
+        <h1 class="mg-heading" id="roomResultsTitle">Bạn đã hoàn thành 3 vòng!</h1>
+        <p class="room-results-status" id="roomResultsStatus">Đang cập nhật thứ hạng trực tiếp…</p>
+        <div class="room-results-summary" id="roomResultsSummary"></div>
+        <h2 class="side-title">🏆 Thứ hạng và điểm từng vòng</h2>
+        <div id="roomResultsBoard" class="room-leaderboard final-leaderboard"></div>
+        <p class="room-network-hint">Bảng sẽ cập nhật khi người chơi khác hoàn thành từng vòng. Chủ phòng sẽ chốt Top 3 khi kết thúc trò chơi.</p>
+      </div>
+    </section>
+  </main>
+
   <!-- SCREEN 6: MINIGAME 3 - GHÉP HÌNH 3x3 -->
   <main id="screenPuzzle" class="screen">
     <section class="mg-shell">
@@ -314,6 +380,10 @@
           <h1 class="mg-heading">Ghép Hình 3×3 &amp; Đoán Tên Ảnh</h1>
         </div>
         <div class="mg-hud-pills">
+          <div class="hud-pill">
+            <span class="hud-label">Thời gian còn</span>
+            <span class="hud-value accent-gold" id="puzzleTimer">05:00</span>
+          </div>
           <div class="hud-pill">
             <span class="hud-label">Lượt di chuyển còn</span>
             <span class="hud-value accent-gold" id="puzzleMoves">10</span>
@@ -350,7 +420,7 @@
             <h2 class="side-title">Nhiệm vụ</h2>
             <p class="empty-note" style="margin-bottom: 12px; color: var(--text-secondary);">
               1. Bấm vào ô cạnh ô trống để trượt mảnh ghép. Ban đầu bạn có <strong>10 lượt</strong>.<br/>
-              2. Hết lượt? Bấm <strong>"Nhận thêm lượt"</strong> để trả lời câu hỏi VNR202 (đúng = <strong>+5 lượt</strong>).<br/>
+              2. Hết lượt? Bấm <strong>"Nhận thêm lượt"</strong> để trả lời câu hỏi VNR202 (đúng = <strong>+20 lượt</strong>).<br/>
               3. Ghép hoàn chỉnh bức ảnh 3×3 và chọn đúng tên sự kiện lịch sử để nhận <strong>900 điểm</strong>. Mỗi thứ hạng sau giảm <strong>5 điểm</strong>.
             </p>
             <div class="guess-box">
@@ -403,6 +473,7 @@
         <div class="q-badges" style="margin-bottom: 12px;">
           <span class="badge badge-section" id="mgQSection">1.1. Lý luận</span>
           <span class="badge badge-diff super_hard" id="mgQDiff">Siêu khó</span>
+          <span class="quiz-countdown hidden" id="mgQuizTimer">⏱ <strong id="mgQuizSeconds">15</strong>s</span>
         </div>
         <h3 class="q-text" id="mgQText" style="color: var(--text-primary); margin-bottom: 16px;"></h3>
         <div class="options-list" id="mgOptionsList"></div>
@@ -494,6 +565,7 @@
   </div>
 
   <script src="questions.js"></script>
+  <script src="game-audio.js"></script>
   <script src="minigames.js"></script>
 </body>
 </html>

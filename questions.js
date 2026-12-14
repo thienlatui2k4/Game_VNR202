@@ -656,5 +656,956 @@ const QUIZ_QUESTIONS = [
     explanation:
       "Bước ngoặt Đổi mới bắt đầu từ bản lĩnh tự soi, tự sửa: dám từ bỏ tư duy cũ lỗi thời khi thực tiễn chứng minh nó không còn phù hợp. Với cá nhân trong thời đại số và hội nhập, đó là bản lĩnh đối diện sự thật, tư duy khoa học, tinh thần tự chủ – tự cường ('nội lực là chính') kết hợp với mở rộng hợp tác và học hỏi tinh hoa thế giới.",
     source: "Giáo trình LSĐCSVN (2019), tr. 130, 137, 143 & Tổng hợp bài học"
+  },
+  // Bộ 50 câu mới từ tệp do người chơi cung cấp (ID 31–80).
+  {
+    "id": 31,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Điểm hạn chế căn bản trong nhận thức và chỉ đạo thực hiện công nghiệp hóa được thể hiện ở giai đoạn trước đổi mới là gì?",
+    "options": [
+      "Quá chú trọng mở rộng kinh tế tư nhân, xem nhẹ vai trò của kinh tế nhà nước.",
+      "Chưa xuất phát đầy đủ từ điều kiện thực tế, còn nóng vội trong xác định mục tiêu và bước đi.",
+      "Quá chú trọng phát triển nông nghiệp, chưa quan tâm đến công nghiệp nặng.",
+      "Quá phụ thuộc vào thị trường quốc tế, chưa xây dựng được nền kinh tế độc lập."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Chưa xuất phát đầy đủ từ điều kiện thực tế, còn nóng vội trong xác định mục tiêu và bước đi.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 1."
+  },
+  {
+    "id": 32,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao Đại hội V (1982) chưa thể tạo ra bước chuyển căn bản trong cơ chế quản lý kinh tế?",
+    "options": [
+      "Vì Đại hội chưa xác định công nghiệp hóa là nhiệm vụ trung tâm của thời kỳ quá độ.",
+      "Vì Đại hội chủ trương xóa bỏ hoàn toàn cơ chế kế hoạch hóa tập trung.",
+      "Vì Đại hội chưa đặt vấn đề phát triển kinh tế nhiều thành phần.",
+      "Vì những điều chỉnh còn nằm trong khuôn khổ cơ chế cũ, chưa thay đổi căn bản phương thức quản lý."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Vì những điều chỉnh còn nằm trong khuôn khổ cơ chế cũ, chưa thay đổi căn bản phương thức quản lý.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 2."
+  },
+  {
+    "id": 33,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Ý nghĩa quan trọng của Hội nghị Trung ương 6 khóa IV (1979) đối với quá trình đổi mới là gì?",
+    "options": [
+      "Bước đầu tìm cách tháo gỡ khó khăn, khuyến khích sản xuất và làm cho sản xuất bung ra.",
+      "Chính thức xác lập nền kinh tế thị trường định hướng xã hội chủ nghĩa.",
+      "Hoàn thành việc chuyển đổi từ cơ chế tập trung sang cơ chế thị trường.",
+      "Đề ra chủ trương mở cửa toàn diện và hội nhập kinh tế quốc tế."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Bước đầu tìm cách tháo gỡ khó khăn, khuyến khích sản xuất và làm cho sản xuất bung ra.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 3."
+  },
+  {
+    "id": 34,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Điểm mới trong tư duy kinh tế được thể hiện qua chủ trương khuyến khích sản xuất trước Đại hội VI là gì?",
+    "options": [
+      "Xem thị trường là yếu tố duy nhất quyết định mọi hoạt động kinh tế.",
+      "Chuyển toàn bộ quyền quản lý sản xuất từ Nhà nước sang doanh nghiệp.",
+      "Bước đầu thừa nhận cần vận dụng lợi ích kinh tế và các hình thức tổ chức sản xuất linh hoạt hơn.",
+      "Thay thế hoàn toàn kế hoạch nhà nước bằng hoạt động tự phát của thị trường."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Bước đầu thừa nhận cần vận dụng lợi ích kinh tế và các hình thức tổ chức sản xuất linh hoạt hơn.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 4."
+  },
+  {
+    "id": 35,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Hội nghị Trung ương 8 khóa V (1985) gắn với nội dung đột phá nào?",
+    "options": [
+      "Đổi mới tổ chức bộ máy và phương thức hoạt động của hệ thống chính trị.",
+      "Xóa bỏ cơ chế tập trung quan liêu bao cấp bằng một chương trình cải cách toàn diện.",
+      "Thực hiện chủ trương khoán sản phẩm cuối cùng đến hộ nông dân trên cả nước.",
+      "Điều chỉnh giá – lương – tiền, nhằm giải quyết những bất hợp lý trong lưu thông và phân phối."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Điều chỉnh giá – lương – tiền, nhằm giải quyết những bất hợp lý trong lưu thông và phân phối.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 5."
+  },
+  {
+    "id": 36,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao việc điều chỉnh giá – lương – tiền năm 1985 không đạt được mục tiêu như mong muốn?",
+    "options": [
+      "Do không giải quyết được đồng bộ các mất cân đối kinh tế, trong khi cách thực hiện còn nhiều bất cập.",
+      "Do Nhà nước không tiến hành thay đổi hệ thống tiền tệ và chính sách tiền lương.",
+      "Do nền kinh tế đã chuyển sang cơ chế thị trường nên chính sách không còn phù hợp.",
+      "Do chính sách tập trung quá nhiều vào xuất khẩu, khiến thị trường trong nước thiếu hàng hóa."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Do không giải quyết được đồng bộ các mất cân đối kinh tế, trong khi cách thực hiện còn nhiều bất cập.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 6."
+  },
+  {
+    "id": 37,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Bài học quan trọng nhất từ thất bại của cuộc cải cách giá – lương – tiền năm 1985 là gì?",
+    "options": [
+      "Không nên thực hiện cải cách tiền tệ khi nền kinh tế còn thiếu hàng hóa.",
+      "Cải cách kinh tế phải phù hợp thực tiễn và có sự phối hợp đồng bộ giữa các chính sách.",
+      "Chỉ cần thay đổi chính sách tiền lương là có thể giải quyết lạm phát.",
+      "Cần ưu tiên ổn định giá cả trước khi xem xét các vấn đề sản xuất."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Cải cách kinh tế phải phù hợp thực tiễn và có sự phối hợp đồng bộ giữa các chính sách.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 7."
+  },
+  {
+    "id": 38,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Kết luận của Bộ Chính trị tháng 8/1986 có ý nghĩa như thế nào đối với quá trình hình thành đường lối đổi mới?",
+    "options": [
+      "Khẳng định mô hình kinh tế cũ vẫn phù hợp nếu tăng cường kỷ luật sản xuất.",
+      "Đưa ra quyết định chuyển ngay sang nền kinh tế tư bản chủ nghĩa.",
+      "Thể hiện sự đổi mới tư duy về cơ cấu sản xuất, cơ chế quản lý và chính sách kinh tế.",
+      "Chỉ tập trung điều chỉnh quan hệ đối ngoại, chưa đề cập đến vấn đề kinh tế trong nước."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Thể hiện sự đổi mới tư duy về cơ cấu sản xuất, cơ chế quản lý và chính sách kinh tế.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 8."
+  },
+  {
+    "id": 39,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nhận định nào phản ánh chính xác nhất mối quan hệ giữa ba bước đột phá trước Đại hội VI?",
+    "options": [
+      "Ba bước đột phá là ba chính sách độc lập, không có sự kế thừa về nhận thức.",
+      "Bước đột phá năm 1979 đã giải quyết cơ bản khủng hoảng, hai bước sau chỉ hoàn thiện kết quả.",
+      "Cả ba đều hướng đến việc thay đổi chế độ chính trị trước khi cải cách kinh tế.",
+      "Các bước đột phá thể hiện quá trình tìm tòi, điều chỉnh từng phần và tích lũy nhận thức cho đổi mới toàn diện."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Các bước đột phá thể hiện quá trình tìm tòi, điều chỉnh từng phần và tích lũy nhận thức cho đổi mới toàn diện.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 9."
+  },
+  {
+    "id": 40,
+    "stage": 1,
+    "section": "phan_v",
+    "sectionLabel": "Đại hội V và những bước đột phá đổi mới (1982–1986)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nếu chỉ đánh giá Đại hội V qua những chủ trương đổi mới kinh tế, nhận định nào sau đây là thiếu chính xác nhất?",
+    "options": [
+      "Đại hội V có những điều chỉnh quan trọng nhằm khắc phục khó khăn kinh tế.",
+      "Đại hội V vẫn còn chịu ảnh hưởng của tư duy và cơ chế quản lý cũ.",
+      "Đại hội V đã hoàn chỉnh đường lối đổi mới toàn diện, thay thế căn bản mô hình kinh tế cũ.",
+      "Đại hội V góp phần chuẩn bị về nhận thức và thực tiễn cho quá trình đổi mới sau này."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần đại hội v và những bước đột phá đổi mới (1982–1986) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Đại hội V đã hoàn chỉnh đường lối đổi mới toàn diện, thay thế căn bản mô hình kinh tế cũ.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 10."
+  },
+  {
+    "id": 41,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao Đại hội VI (1986) được xác định là Đại hội khởi xướng công cuộc đổi mới toàn diện?",
+    "options": [
+      "Vì Đại hội chỉ tập trung giải quyết tình trạng thiếu lương thực và hàng tiêu dùng.",
+      "Vì Đại hội xác định đổi mới đồng bộ từ kinh tế, chính trị, tư tưởng, tổ chức đến đối ngoại.",
+      "Vì Đại hội quyết định chuyển đổi ngay lập tức toàn bộ nền kinh tế sang cơ chế thị trường tự do.",
+      "Vì Đại hội chủ trương ưu tiên phát triển công nghiệp nặng trước mọi lĩnh vực khác."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Vì Đại hội xác định đổi mới đồng bộ từ kinh tế, chính trị, tư tưởng, tổ chức đến đối ngoại.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 11."
+  },
+  {
+    "id": 42,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nội dung nào thể hiện rõ nhất tinh thần nhìn thẳng vào sự thật, đánh giá đúng sự thật của Đại hội VI?",
+    "options": [
+      "Thừa nhận những sai lầm, khuyết điểm trong lãnh đạo và quản lý, từ đó xác định yêu cầu đổi mới.",
+      "Khẳng định những khó khăn kinh tế chủ yếu bắt nguồn từ nguyên nhân khách quan bên ngoài.",
+      "Tiếp tục bảo vệ các phương thức quản lý cũ và chỉ điều chỉnh một số chính sách cụ thể.",
+      "Xác định đổi mới chủ yếu là thay đổi nhân sự, không cần điều chỉnh tư duy kinh tế."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Thừa nhận những sai lầm, khuyết điểm trong lãnh đạo và quản lý, từ đó xác định yêu cầu đổi mới.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 12."
+  },
+  {
+    "id": 43,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Điểm cốt lõi trong đổi mới tư duy kinh tế của Đại hội VI là gì?",
+    "options": [
+      "Chuyển trọng tâm từ sản xuất sang mở rộng tiêu dùng trong nước.",
+      "Ưu tiên tuyệt đối kinh tế nhà nước và hạn chế các thành phần kinh tế khác.",
+      "Chuyển từ nền kinh tế tự cung tự cấp sang nền kinh tế phụ thuộc vào viện trợ.",
+      "Thừa nhận sự cần thiết của nền kinh tế nhiều thành phần và đổi mới cơ chế quản lý."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Thừa nhận sự cần thiết của nền kinh tế nhiều thành phần và đổi mới cơ chế quản lý.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 13."
+  },
+  {
+    "id": 44,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao đổi mới kinh tế được xem là trọng tâm trong công cuộc đổi mới nhưng không đồng nghĩa với việc chỉ đổi mới kinh tế?",
+    "options": [
+      "Vì đổi mới kinh tế không có liên hệ với đổi mới chính trị và xã hội.",
+      "Vì đổi mới chính trị phải hoàn thành trước, sau đó mới tiến hành đổi mới kinh tế.",
+      "Vì kinh tế là lĩnh vực trọng tâm, nhưng các lĩnh vực khác phải đổi mới phù hợp để tạo điều kiện phát triển.",
+      "Vì đổi mới toàn diện chỉ là cách diễn đạt, còn thực tế chỉ cần thay đổi cơ chế sản xuất."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Vì kinh tế là lĩnh vực trọng tâm, nhưng các lĩnh vực khác phải đổi mới phù hợp để tạo điều kiện phát triển.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 14."
+  },
+  {
+    "id": 45,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao Đại hội VI không lựa chọn phương án tiếp tục duy trì nguyên trạng cơ chế tập trung quan liêu bao cấp?",
+    "options": [
+      "Vì cơ chế này không còn phù hợp, gây cản trở sản xuất và làm suy giảm động lực kinh tế.",
+      "Vì cơ chế này chỉ phù hợp với nền kinh tế tư bản chủ nghĩa, không phù hợp với Việt Nam.",
+      "Vì cơ chế này đã hoàn thành toàn bộ nhiệm vụ lịch sử ngay sau khi đất nước thống nhất.",
+      "Vì cơ chế này không cho phép Nhà nước tham gia vào hoạt động điều tiết kinh tế."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Vì cơ chế này không còn phù hợp, gây cản trở sản xuất và làm suy giảm động lực kinh tế.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 15."
+  },
+  {
+    "id": 46,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Trong đường lối đổi mới, việc kết hợp kế hoạch với thị trường phản ánh nhận thức nào?",
+    "options": [
+      "Thị trường có thể thay thế hoàn toàn vai trò quản lý của Nhà nước.",
+      "Kế hoạch hóa và thị trường có thể cùng tồn tại trong một cơ chế quản lý phù hợp.",
+      "Kế hoạch hóa chỉ áp dụng với doanh nghiệp nhà nước, còn thị trường áp dụng cho tư nhân.",
+      "Nhà nước không cần xây dựng kế hoạch khi nền kinh tế đã có quan hệ cung – cầu."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Kế hoạch hóa và thị trường có thể cùng tồn tại trong một cơ chế quản lý phù hợp.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 16."
+  },
+  {
+    "id": 47,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao việc thừa nhận nền kinh tế nhiều thành phần có ý nghĩa quan trọng trong giai đoạn đầu đổi mới?",
+    "options": [
+      "Vì giúp Nhà nước chuyển toàn bộ trách nhiệm sản xuất sang khu vực tư nhân.",
+      "Vì tạo điều kiện loại bỏ vai trò của kinh tế tập thể trong nền kinh tế.",
+      "Vì huy động thêm nguồn lực xã hội, giải phóng sức sản xuất và tạo động lực phát triển.",
+      "Vì giúp nền kinh tế không còn cần đến chính sách điều tiết của Nhà nước."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Vì huy động thêm nguồn lực xã hội, giải phóng sức sản xuất và tạo động lực phát triển.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 17."
+  },
+  {
+    "id": 48,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Điểm khác biệt căn bản giữa đổi mới tư duy kinh tế và việc sửa đổi một chính sách kinh tế đơn lẻ là gì?",
+    "options": [
+      "Đổi mới tư duy chỉ tập trung vào mục tiêu tăng trưởng, không thay đổi cách quản lý.",
+      "Đổi mới tư duy chỉ thay đổi cách phân phối, không tác động đến sản xuất.",
+      "Đổi mới tư duy chủ yếu thay đổi tên gọi của các thành phần kinh tế.",
+      "Đổi mới tư duy thay đổi cách nhận thức và giải quyết các quan hệ kinh tế một cách căn bản."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Đổi mới tư duy thay đổi cách nhận thức và giải quyết các quan hệ kinh tế một cách căn bản.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 18."
+  },
+  {
+    "id": 49,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nếu một địa phương chỉ mở rộng sản xuất nhưng vẫn giữ cơ chế phân phối bình quân, bao cấp, vấn đề nào có thể tiếp tục tồn tại?",
+    "options": [
+      "Động lực sản xuất chưa được giải phóng đầy đủ vì lợi ích kinh tế chưa gắn với kết quả lao động.",
+      "Năng lực sản xuất chắc chắn tăng nhanh vì quy mô sản xuất được mở rộng.",
+      "Quan hệ cung – cầu tự động cân bằng vì sản lượng hàng hóa đã tăng lên.",
+      "Tình trạng thiếu hàng hóa sẽ được giải quyết hoàn toàn mà không cần thay đổi cơ chế."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Động lực sản xuất chưa được giải phóng đầy đủ vì lợi ích kinh tế chưa gắn với kết quả lao động.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 19."
+  },
+  {
+    "id": 50,
+    "stage": 1,
+    "section": "dai_hoi_vi",
+    "sectionLabel": "Đại hội VI – Khởi xướng đường lối đổi mới toàn diện",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nhận định nào phân biệt đúng nhất giữa Đại hội VI và các bước đột phá trước đó?",
+    "options": [
+      "Đại hội VI chỉ tiếp tục thực hiện các giải pháp kinh tế đã được thử nghiệm từ năm 1979.",
+      "Đại hội VI tổng kết thực tiễn, khái quát thành đường lối đổi mới toàn diện có tính hệ thống.",
+      "Đại hội VI tập trung hoàn thiện chính sách tiền tệ, chưa đặt ra vấn đề đổi mới quản lý.",
+      "Đại hội VI chủ trương thay thế toàn bộ vai trò quản lý kinh tế của Nhà nước bằng thị trường."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần đại hội vi – khởi xướng đường lối đổi mới toàn diện trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Đại hội VI tổng kết thực tiễn, khái quát thành đường lối đổi mới toàn diện có tính hệ thống.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 20."
+  },
+  {
+    "id": 51,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Ý nghĩa nổi bật của Đại hội VII (1991) đối với tiến trình đổi mới là gì?",
+    "options": [
+      "Chấm dứt quá trình đổi mới kinh tế và chuyển sang ưu tiên ổn định chính trị.",
+      "Khẳng định những thành tựu ban đầu đã giải quyết xong toàn bộ khó khăn của đất nước.",
+      "Tiếp tục cụ thể hóa đường lối đổi mới và xác định những định hướng lớn cho thời kỳ quá độ.",
+      "Thay thế hoàn toàn đường lối đổi mới của Đại hội VI bằng một mô hình phát triển khác."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Tiếp tục cụ thể hóa đường lối đổi mới và xác định những định hướng lớn cho thời kỳ quá độ.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 21."
+  },
+  {
+    "id": 52,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội năm 1991 có ý nghĩa chủ yếu nào?",
+    "options": [
+      "Xác lập cơ sở chính trị, tư tưởng và định hướng chiến lược cho sự nghiệp xây dựng đất nước.",
+      "Đưa ra một kế hoạch phát triển kinh tế ngắn hạn cho giai đoạn 1991–1995.",
+      "Xác định Việt Nam đã hoàn thành thời kỳ quá độ lên chủ nghĩa xã hội.",
+      "Tập trung giải quyết những khó khăn về thương mại và quan hệ tiền tệ quốc tế."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Xác lập cơ sở chính trị, tư tưởng và định hướng chiến lược cho sự nghiệp xây dựng đất nước.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 22."
+  },
+  {
+    "id": 53,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao Đại hội VII vẫn khẳng định con đường đi lên chủ nghĩa xã hội trong bối cảnh chủ nghĩa xã hội ở Liên Xô và Đông Âu lâm vào khủng hoảng?",
+    "options": [
+      "Vì Việt Nam cho rằng biến động quốc tế không có ảnh hưởng đến tình hình trong nước.",
+      "Vì Việt Nam quyết định giữ nguyên mọi mô hình tổ chức kinh tế và chính trị trước đó.",
+      "Vì Việt Nam chủ trương tách biệt hoàn toàn khỏi các quan hệ quốc tế.",
+      "Vì Đảng kiên định mục tiêu chiến lược, đồng thời nhận thức rõ yêu cầu phải đổi mới và phát triển phù hợp thực tiễn."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Vì Đảng kiên định mục tiêu chiến lược, đồng thời nhận thức rõ yêu cầu phải đổi mới và phát triển phù hợp thực tiễn.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 23."
+  },
+  {
+    "id": 54,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Đặc điểm nào thể hiện sự phát triển trong nhận thức của Đảng về chủ nghĩa xã hội qua Cương lĩnh năm 1991?",
+    "options": [
+      "Xem chủ nghĩa xã hội là mô hình có thể hoàn thành ngay sau khi ổn định kinh tế.",
+      "Xác định những đặc trưng cơ bản của xã hội xã hội chủ nghĩa mà nhân dân Việt Nam xây dựng.",
+      "Đồng nhất chủ nghĩa xã hội với cơ chế quản lý tập trung và bao cấp.",
+      "Đặt mục tiêu phát triển kinh tế tách rời độc lập dân tộc và tiến bộ xã hội."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Xác định những đặc trưng cơ bản của xã hội xã hội chủ nghĩa mà nhân dân Việt Nam xây dựng.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 24."
+  },
+  {
+    "id": 55,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Việc Đại hội VII xác định đối ngoại là một bộ phận quan trọng của sự nghiệp đổi mới phản ánh yêu cầu nào?",
+    "options": [
+      "Việt Nam cần hạn chế các quan hệ quốc tế để tập trung phát triển nội lực.",
+      "Việt Nam cần ưu tiên quan hệ với một nhóm quốc gia có cùng mô hình chính trị.",
+      "Việt Nam cần mở rộng quan hệ đối ngoại để tranh thủ điều kiện quốc tế thuận lợi cho phát triển.",
+      "Việt Nam cần thay thế hoàn toàn nguồn lực trong nước bằng nguồn lực bên ngoài."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Việt Nam cần mở rộng quan hệ đối ngoại để tranh thủ điều kiện quốc tế thuận lợi cho phát triển.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 25."
+  },
+  {
+    "id": 56,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Điểm nào sau đây phản ánh đúng mối quan hệ giữa độc lập dân tộc và chủ nghĩa xã hội trong Cương lĩnh năm 1991?",
+    "options": [
+      "Độc lập dân tộc là mục tiêu riêng biệt, không liên quan đến định hướng phát triển xã hội.",
+      "Chủ nghĩa xã hội là mục tiêu có thể thực hiện mà không cần giữ vững độc lập dân tộc.",
+      "Hai mục tiêu chỉ có quan hệ trong lĩnh vực chính trị, không liên quan đến kinh tế.",
+      "Độc lập dân tộc gắn liền với chủ nghĩa xã hội là định hướng xuyên suốt của cách mạng Việt Nam."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Độc lập dân tộc gắn liền với chủ nghĩa xã hội là định hướng xuyên suốt của cách mạng Việt Nam.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 26."
+  },
+  {
+    "id": 57,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nếu một chính sách phát triển kinh tế tạo ra tăng trưởng cao nhưng làm gia tăng bất bình đẳng nghiêm trọng, cách đánh giá nào phù hợp nhất với định hướng xây dựng xã hội chủ nghĩa?",
+    "options": [
+      "Cần xem xét cả hiệu quả kinh tế, công bằng xã hội và tác động đến đời sống nhân dân.",
+      "Chỉ cần duy trì chính sách vì tăng trưởng kinh tế luôn là tiêu chí cao nhất.",
+      "Nên dừng mọi hoạt động kinh tế có khả năng tạo ra chênh lệch thu nhập.",
+      "Chỉ cần Nhà nước tăng thu ngân sách mà không cần điều chỉnh chính sách phân phối."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Cần xem xét cả hiệu quả kinh tế, công bằng xã hội và tác động đến đời sống nhân dân.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 27."
+  },
+  {
+    "id": 58,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nhận định nào thể hiện đúng nhất tính kế thừa và phát triển giữa Đại hội VI và Đại hội VII?",
+    "options": [
+      "Đại hội VII phủ nhận các quan điểm đổi mới kinh tế đã được Đại hội VI xác lập.",
+      "Đại hội VII tiếp tục đường lối đổi mới, đồng thời bổ sung nhận thức về mục tiêu và định hướng xây dựng đất nước.",
+      "Đại hội VII chỉ tập trung vào đối ngoại, không tiếp tục giải quyết các vấn đề kinh tế trong nước.",
+      "Đại hội VII chuyển trọng tâm từ phát triển kinh tế sang xây dựng quốc phòng và an ninh."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Đại hội VII tiếp tục đường lối đổi mới, đồng thời bổ sung nhận thức về mục tiêu và định hướng xây dựng đất nước.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 28."
+  },
+  {
+    "id": 59,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Hội nghị đại biểu toàn quốc giữa nhiệm kỳ khóa VII (1994) có ý nghĩa gì trong quá trình phát triển đường lối đổi mới?",
+    "options": [
+      "Đề ra chủ trương chấm dứt đổi mới để tập trung củng cố mô hình kinh tế cũ.",
+      "Xác định Việt Nam đã thoát hoàn toàn khỏi mọi nguy cơ và thách thức phát triển.",
+      "Tổng kết những vấn đề đặt ra trong quá trình đổi mới và nhận diện các nguy cơ đối với đất nước.",
+      "Chuyển trọng tâm chiến lược sang phát triển kinh tế tư nhân và giảm vai trò quản lý nhà nước."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Tổng kết những vấn đề đặt ra trong quá trình đổi mới và nhận diện các nguy cơ đối với đất nước.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 29."
+  },
+  {
+    "id": 60,
+    "stage": 1,
+    "section": "dai_hoi_vii",
+    "sectionLabel": "Đại hội VII và Cương lĩnh xây dựng đất nước năm 1991",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Bốn nguy cơ được Hội nghị giữa nhiệm kỳ năm 1994 chỉ ra là gì?",
+    "options": [
+      "Tụt hậu kinh tế, chệch hướng xã hội chủ nghĩa, tham nhũng và tệ quan liêu, diễn biến hòa bình.",
+      "Lạm phát, thất nghiệp, thiếu vốn đầu tư và phụ thuộc vào viện trợ quốc tế.",
+      "Tụt hậu kinh tế, ô nhiễm môi trường, mất cân đối vùng miền và thiếu lao động kỹ thuật.",
+      "Chệch hướng xã hội chủ nghĩa, xung đột dân tộc, khủng hoảng năng lượng và suy giảm xuất khẩu."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần đại hội vii và cương lĩnh xây dựng đất nước năm 1991 trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Tụt hậu kinh tế, chệch hướng xã hội chủ nghĩa, tham nhũng và tệ quan liêu, diễn biến hòa bình.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 30."
+  },
+  {
+    "id": 61,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao nguy cơ tụt hậu kinh tế được xem là thách thức nghiêm trọng đối với Việt Nam?",
+    "options": [
+      "Vì Việt Nam không có khả năng tham gia vào các hoạt động thương mại quốc tế.",
+      "Vì tốc độ tăng trưởng kinh tế trong nước luôn thấp hơn mức tăng dân số.",
+      "Vì nền kinh tế không còn khả năng tiếp nhận khoa học và công nghệ từ bên ngoài.",
+      "Vì khoảng cách về trình độ phát triển có thể ngày càng lớn nếu năng lực cạnh tranh không được cải thiện."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Vì khoảng cách về trình độ phát triển có thể ngày càng lớn nếu năng lực cạnh tranh không được cải thiện.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 31."
+  },
+  {
+    "id": 62,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nguy cơ chệch hướng xã hội chủ nghĩa có thể xuất hiện trong tình huống nào?",
+    "options": [
+      "Khi nền kinh tế có nhiều thành phần cùng tồn tại và phát triển.",
+      "Khi mục tiêu, bản chất và định hướng xã hội chủ nghĩa bị xem nhẹ trong quá trình phát triển.",
+      "Khi Nhà nước sử dụng thị trường như một công cụ để điều tiết nền kinh tế.",
+      "Khi Việt Nam mở rộng quan hệ hợp tác với các quốc gia có chế độ chính trị khác nhau."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Khi mục tiêu, bản chất và định hướng xã hội chủ nghĩa bị xem nhẹ trong quá trình phát triển.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 32."
+  },
+  {
+    "id": 63,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao tham nhũng và tệ quan liêu được xác định là một trong những nguy cơ đối với đất nước?",
+    "options": [
+      "Vì chúng làm suy giảm niềm tin của nhân dân, gây thất thoát nguồn lực và làm yếu hiệu lực quản lý.",
+      "Vì chúng khiến Nhà nước không thể ban hành các chính sách phát triển kinh tế mới.",
+      "Vì chúng làm cho nền kinh tế không thể tham gia vào các hoạt động thương mại quốc tế.",
+      "Vì chúng chỉ ảnh hưởng đến hoạt động của cơ quan hành chính, không tác động đến xã hội."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Vì chúng làm suy giảm niềm tin của nhân dân, gây thất thoát nguồn lực và làm yếu hiệu lực quản lý.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 33."
+  },
+  {
+    "id": 64,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Khi Việt Nam mở rộng hợp tác quốc tế, việc nhận diện nguy cơ diễn biến hòa bình có ý nghĩa gì?",
+    "options": [
+      "Là cơ sở để hạn chế mọi hoạt động giao lưu văn hóa và hợp tác kinh tế với nước ngoài.",
+      "Là căn cứ để xem mọi quan hệ đối ngoại đều có khả năng gây mất ổn định chính trị.",
+      "Là yêu cầu phải nâng cao cảnh giác, giữ vững ổn định chính trị và bảo vệ độc lập, chủ quyền.",
+      "Là lý do để ưu tiên giải quyết vấn đề an ninh thay vì phát triển kinh tế và xã hội."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Là yêu cầu phải nâng cao cảnh giác, giữ vững ổn định chính trị và bảo vệ độc lập, chủ quyền.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 34."
+  },
+  {
+    "id": 65,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Mối quan hệ giữa bốn nguy cơ được Hội nghị năm 1994 chỉ ra nên được hiểu như thế nào?",
+    "options": [
+      "Bốn nguy cơ hoàn toàn độc lập và chỉ xuất hiện trong những lĩnh vực riêng biệt.",
+      "Bốn nguy cơ có thể tác động qua lại, làm trầm trọng thêm những khó khăn của quá trình phát triển.",
+      "Bốn nguy cơ chỉ xuất hiện khi Việt Nam mở rộng quan hệ với các nước tư bản chủ nghĩa.",
+      "Bốn nguy cơ có thể được giải quyết bằng một chính sách kinh tế duy nhất."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Bốn nguy cơ có thể tác động qua lại, làm trầm trọng thêm những khó khăn của quá trình phát triển.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 35."
+  },
+  {
+    "id": 66,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Một địa phương đạt tốc độ tăng trưởng cao nhưng cán bộ lợi dụng chức vụ để trục lợi. Trường hợp này phản ánh rõ nhất nguy cơ nào?",
+    "options": [
+      "Nguy cơ tụt hậu kinh tế do thiếu khả năng cạnh tranh.",
+      "Nguy cơ diễn biến hòa bình do tác động từ các yếu tố bên ngoài.",
+      "Nguy cơ chệch hướng xã hội chủ nghĩa do thay đổi cơ cấu thành phần kinh tế.",
+      "Nguy cơ tham nhũng, quan liêu làm suy giảm hiệu quả quản lý và niềm tin xã hội."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Nguy cơ tham nhũng, quan liêu làm suy giảm hiệu quả quản lý và niềm tin xã hội.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 36."
+  },
+  {
+    "id": 67,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao đổi mới cơ chế quản lý kinh tế được xem là điều kiện quan trọng để giải phóng sức sản xuất?",
+    "options": [
+      "Vì giúp xóa bỏ mọi hình thức quản lý của Nhà nước đối với hoạt động kinh tế.",
+      "Vì tạo điều kiện gắn trách nhiệm và lợi ích của người sản xuất với kết quả lao động.",
+      "Vì chuyển toàn bộ nguồn lực sản xuất sang khu vực kinh tế tư nhân.",
+      "Vì thay thế hoàn toàn hoạt động sản xuất trong nước bằng hàng hóa nhập khẩu."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Vì tạo điều kiện gắn trách nhiệm và lợi ích của người sản xuất với kết quả lao động.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 37."
+  },
+  {
+    "id": 68,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Chính sách khoán trong nông nghiệp, đặc biệt là Nghị quyết 10 năm 1988, có tác động nổi bật nào?",
+    "options": [
+      "Củng cố cơ chế hợp tác xã tập trung, hạn chế quyền chủ động của hộ nông dân.",
+      "Chuyển toàn bộ đất nông nghiệp sang sở hữu tư nhân của từng hộ gia đình.",
+      "Tăng quyền chủ động của hộ nông dân, tạo động lực phát triển sản xuất nông nghiệp.",
+      "Giảm vai trò của nông nghiệp và chuyển nhanh lao động sang công nghiệp."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Tăng quyền chủ động của hộ nông dân, tạo động lực phát triển sản xuất nông nghiệp.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 38."
+  },
+  {
+    "id": 69,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao việc Việt Nam từ một nước thiếu lương thực trở thành nước xuất khẩu gạo có ý nghĩa lớn?",
+    "options": [
+      "Thể hiện tác động của việc đổi mới cơ chế quản lý và giải phóng năng lực sản xuất nông nghiệp.",
+      "Chứng minh nền kinh tế đã hoàn toàn chuyển sang công nghiệp hóa và hiện đại hóa.",
+      "Cho thấy Việt Nam không còn cần đầu tư vào các ngành công nghiệp và dịch vụ.",
+      "Khẳng định sản xuất nông nghiệp không còn chịu tác động của điều kiện tự nhiên."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Thể hiện tác động của việc đổi mới cơ chế quản lý và giải phóng năng lực sản xuất nông nghiệp.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 39."
+  },
+  {
+    "id": 70,
+    "stage": 1,
+    "section": "hoi_nghi_1994",
+    "sectionLabel": "Hội nghị giữa nhiệm kỳ (1994) và những nguy cơ",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Việc kiềm chế lạm phát trong giai đoạn đầu đổi mới có ý nghĩa quan trọng nào?",
+    "options": [
+      "Làm cho nền kinh tế không còn chịu ảnh hưởng của biến động giá cả quốc tế.",
+      "Tạo điều kiện để Nhà nước ngừng hoàn toàn việc điều tiết các hoạt động kinh tế.",
+      "Giúp giải quyết ngay mọi vấn đề về việc làm, tiền lương và đời sống nhân dân.",
+      "Góp phần ổn định kinh tế vĩ mô, củng cố niềm tin và tạo điều kiện cho sản xuất phát triển."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần hội nghị giữa nhiệm kỳ (1994) và những nguy cơ trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Góp phần ổn định kinh tế vĩ mô, củng cố niềm tin và tạo điều kiện cho sản xuất phát triển.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 40."
+  },
+  {
+    "id": 71,
+    "stage": 1,
+    "section": "thoat_khung_hoang",
+    "sectionLabel": "Thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao quá trình chuyển đổi cơ chế quản lý kinh tế không thể hoàn thành chỉ bằng một quyết định hành chính?",
+    "options": [
+      "Vì thay đổi cơ chế kinh tế chỉ liên quan đến việc sửa đổi các văn bản pháp luật.",
+      "Vì quá trình này đòi hỏi thay đổi đồng bộ về thể chế, tổ chức, nhận thức và phương thức vận hành.",
+      "Vì mọi thành phần kinh tế đều có thể tự điều chỉnh mà không cần sự quản lý của Nhà nước.",
+      "Vì cơ chế kinh tế mới chỉ có thể hình thành sau khi Việt Nam hoàn thành công nghiệp hóa."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Vì quá trình này đòi hỏi thay đổi đồng bộ về thể chế, tổ chức, nhận thức và phương thức vận hành.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 41."
+  },
+  {
+    "id": 72,
+    "stage": 1,
+    "section": "thoat_khung_hoang",
+    "sectionLabel": "Thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Thành tựu mở rộng quan hệ kinh tế đối ngoại trong giai đoạn 1986–1996 có ý nghĩa gì?",
+    "options": [
+      "Giúp Việt Nam thay thế hoàn toàn thị trường trong nước bằng thị trường nước ngoài.",
+      "Làm cho nền kinh tế không còn phụ thuộc vào các điều kiện phát triển trong nước.",
+      "Tạo thêm cơ hội tiếp cận vốn, công nghệ, thị trường và nguồn lực phát triển.",
+      "Giúp Việt Nam không cần tiếp tục đổi mới cơ chế quản lý kinh tế trong nước."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Tạo thêm cơ hội tiếp cận vốn, công nghệ, thị trường và nguồn lực phát triển.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 42."
+  },
+  {
+    "id": 73,
+    "stage": 1,
+    "section": "thoat_khung_hoang",
+    "sectionLabel": "Thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nhận định nào đánh giá đúng nhất về kết quả của công cuộc đổi mới trong giai đoạn 1986–1996?",
+    "options": [
+      "Đất nước đã giải quyết triệt để mọi khó khăn kinh tế, xã hội và không còn thách thức phát triển.",
+      "Đổi mới chỉ đem lại kết quả trong lĩnh vực nông nghiệp, chưa tạo chuyển biến ở các lĩnh vực khác.",
+      "Nền kinh tế đã hoàn thành quá trình công nghiệp hóa và hội nhập quốc tế.",
+      "Đất nước từng bước vượt qua khủng hoảng, đạt nhiều thành tựu nhưng vẫn còn hạn chế và nguy cơ."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Đất nước từng bước vượt qua khủng hoảng, đạt nhiều thành tựu nhưng vẫn còn hạn chế và nguy cơ.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 43."
+  },
+  {
+    "id": 74,
+    "stage": 1,
+    "section": "thoat_khung_hoang",
+    "sectionLabel": "Thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao không thể đánh giá thành công của đổi mới chỉ bằng tốc độ tăng trưởng GDP?",
+    "options": [
+      "Vì cần xem xét thêm ổn định kinh tế, đời sống nhân dân, công bằng xã hội và định hướng phát triển.",
+      "Vì tăng trưởng GDP không phản ánh bất kỳ thay đổi nào trong nền kinh tế quốc dân.",
+      "Vì chỉ tiêu GDP chỉ có giá trị trong nền kinh tế kế hoạch hóa tập trung.",
+      "Vì tăng trưởng kinh tế không có quan hệ với chất lượng đời sống của người dân."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Vì cần xem xét thêm ổn định kinh tế, đời sống nhân dân, công bằng xã hội và định hướng phát triển.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 44."
+  },
+  {
+    "id": 75,
+    "stage": 1,
+    "section": "thoat_khung_hoang",
+    "sectionLabel": "Thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Một người cho rằng: “Đổi mới năm 1986 là do Việt Nam bắt đầu áp dụng kinh tế thị trường nên không còn cần vai trò quản lý của Nhà nước”. Nhận định này sai ở điểm nào?",
+    "options": [
+      "Sai vì Đại hội VI không đề cập đến vấn đề đổi mới cơ chế quản lý kinh tế.",
+      "Sai vì đổi mới không đồng nghĩa với từ bỏ vai trò quản lý, điều tiết của Nhà nước.",
+      "Sai vì Việt Nam chủ trương giữ nguyên cơ chế bao cấp trong mọi lĩnh vực.",
+      "Sai vì kinh tế thị trường chỉ có thể áp dụng ở những nước phát triển."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Sai vì đổi mới không đồng nghĩa với từ bỏ vai trò quản lý, điều tiết của Nhà nước.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 45."
+  },
+  {
+    "id": 76,
+    "stage": 1,
+    "section": "thoat_khung_hoang",
+    "sectionLabel": "Thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nếu Việt Nam chỉ mở rộng quan hệ kinh tế đối ngoại mà không đổi mới năng lực sản xuất trong nước, hệ quả nào dễ xảy ra?",
+    "options": [
+      "Nền kinh tế chắc chắn tăng trưởng nhanh do có thêm thị trường tiêu thụ.",
+      "Việt Nam có thể nhanh chóng thu hẹp khoảng cách phát triển với các quốc gia tiên tiến.",
+      "Nguồn vốn nước ngoài sẽ tự động giải quyết những hạn chế của nền kinh tế trong nước.",
+      "Khả năng tận dụng cơ hội hội nhập bị hạn chế, nguy cơ phụ thuộc và tụt hậu vẫn tồn tại."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Khả năng tận dụng cơ hội hội nhập bị hạn chế, nguy cơ phụ thuộc và tụt hậu vẫn tồn tại.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 46."
+  },
+  {
+    "id": 77,
+    "stage": 1,
+    "section": "thoat_khung_hoang",
+    "sectionLabel": "Thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996)",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Một chính sách giúp doanh nghiệp tăng lợi nhuận nhưng làm người lao động mất quyền lợi cơ bản. Bài học nào từ đường lối đổi mới cần được vận dụng?",
+    "options": [
+      "Phát triển kinh tế cần gắn với tiến bộ và công bằng xã hội, bảo đảm lợi ích chính đáng của người lao động.",
+      "Ưu tiên lợi nhuận doanh nghiệp vì đây là điều kiện duy nhất để tạo việc làm.",
+      "Nhà nước không nên can thiệp vào quan hệ giữa người lao động và doanh nghiệp.",
+      "Chỉ cần tăng sản lượng hàng hóa, không cần xem xét tác động xã hội."
+    ],
+    "correct": 0,
+    "hint": "Ôn lại phần thành tựu và quá trình đưa đất nước ra khỏi khủng hoảng (1986–1996) trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là A: Phát triển kinh tế cần gắn với tiến bộ và công bằng xã hội, bảo đảm lợi ích chính đáng của người lao động.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 47."
+  },
+  {
+    "id": 78,
+    "stage": 1,
+    "section": "van_dung",
+    "sectionLabel": "Phân tích, phản biện và vận dụng lịch sử",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Vì sao nói đổi mới là một quá trình vừa kiên định mục tiêu, vừa linh hoạt trong phương pháp thực hiện?",
+    "options": [
+      "Vì mục tiêu phát triển có thể thay đổi tùy theo tình hình kinh tế từng năm.",
+      "Vì cần giữ nguyên mọi chính sách cũ nhưng thay đổi cách diễn đạt cho phù hợp.",
+      "Vì phải giữ vững mục tiêu chiến lược, đồng thời điều chỉnh tư duy và cách làm theo thực tiễn.",
+      "Vì chỉ cần linh hoạt về kinh tế, không cần quan tâm đến chính trị và xã hội."
+    ],
+    "correct": 2,
+    "hint": "Ôn lại phần phân tích, phản biện và vận dụng lịch sử trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là C: Vì phải giữ vững mục tiêu chiến lược, đồng thời điều chỉnh tư duy và cách làm theo thực tiễn.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 48."
+  },
+  {
+    "id": 79,
+    "stage": 1,
+    "section": "van_dung",
+    "sectionLabel": "Phân tích, phản biện và vận dụng lịch sử",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Một quốc gia có tốc độ tăng trưởng cao nhưng năng lực khoa học – công nghệ yếu và phụ thuộc nhiều vào bên ngoài. Bài học nào từ giai đoạn 1986–1996 có thể vận dụng?",
+    "options": [
+      "Tiếp tục mở rộng nhập khẩu vì đây là cách nhanh nhất để duy trì tăng trưởng.",
+      "Cần kết hợp tranh thủ nguồn lực bên ngoài với phát huy nội lực và nâng cao năng lực cạnh tranh.",
+      "Hạn chế mọi hoạt động hợp tác quốc tế để bảo vệ nền sản xuất trong nước.",
+      "Tập trung vào tăng trưởng ngắn hạn, sau đó mới đầu tư cho khoa học – công nghệ."
+    ],
+    "correct": 1,
+    "hint": "Ôn lại phần phân tích, phản biện và vận dụng lịch sử trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là B: Cần kết hợp tranh thủ nguồn lực bên ngoài với phát huy nội lực và nâng cao năng lực cạnh tranh.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 49."
+  },
+  {
+    "id": 80,
+    "stage": 1,
+    "section": "van_dung",
+    "sectionLabel": "Phân tích, phản biện và vận dụng lịch sử",
+    "difficulty": "hard",
+    "difficultyLabel": "Khó – Siêu khó",
+    "question": "Nhận định nào khái quát chính xác nhất tiến trình từ những bước đột phá trước năm 1986 đến năm 1996?",
+    "options": [
+      "Việt Nam thay đổi hoàn toàn mục tiêu phát triển, từ độc lập dân tộc sang ưu tiên kinh tế thị trường.",
+      "Những bước đột phá trước năm 1986 đã giải quyết khủng hoảng, Đại hội VI chỉ công nhận kết quả đó.",
+      "Đại hội VI khởi xướng đổi mới, nhưng Đại hội VII và Hội nghị năm 1994 không có đóng góp về phát triển nhận thức.",
+      "Quá trình đổi mới là sự kế thừa, điều chỉnh và phát triển nhận thức, đưa đất nước từng bước ra khỏi khủng hoảng."
+    ],
+    "correct": 3,
+    "hint": "Ôn lại phần phân tích, phản biện và vận dụng lịch sử trong tài liệu bạn gửi.",
+    "explanation": "Đáp án đúng là D: Quá trình đổi mới là sự kế thừa, điều chỉnh và phát triển nhận thức, đưa đất nước từng bước ra khỏi khủng hoảng.",
+    "source": "Bộ 50 câu trắc nghiệm lịch sử Đảng mới do bạn cung cấp, câu 50."
   }
 ];

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo phòng | VNR202!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="room-create-page">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" title="Về trang nhập mã phòng">
+        <span class="brand-badge">VNR202</span>
+        <span class="brand-text"><span class="brand-title">VNR202! • CHIẾN DỊCH LỊCH SỬ</span><span class="brand-sub">Trang tạo phòng</span></span>
+      </a>
+      <div class="topbar-actions"><a class="btn btn-ghost btn-sm" href="/">← Về nhập mã phòng</a></div>
+    </header>
+
+    <main class="hero-card game-home create-room-main">
+      <div class="game-logo">VNR202<span>!</span></div>
+      <div class="game-tagline">PHÒNG CHƠI NHIỀU NGƯỜI</div>
+      <h1 class="hero-title">Tạo phòng mới</h1>
+      <p class="hero-desc">Bạn làm chủ phòng, chờ mọi người vào bằng mã hoặc QR rồi bắt đầu trò chơi. Chủ phòng không tham gia tính điểm.</p>
+
+      <section class="side-box join-card create-room-card" id="createRoomForm">
+        <label class="form-label" for="hostName">Tên hiển thị của chủ phòng</label>
+        <input class="text-input" id="hostName" maxlength="32" placeholder="Người tổ chức" />
+        <button class="btn btn-primary btn-block" id="btnCreateHostRoom" type="button">Tạo phòng và mở sảnh chờ</button>
+        <p class="join-helper">Chưa tạo phòng cho đến khi bạn bấm nút phía trên.</p>
+      </section>
+
+      <p id="createRoomMessage" class="room-network-hint" aria-live="polite"></p>
+
+      <section class="room-lobby-card create-room-lobby hidden" id="hostRoomPanel">
+        <div class="room-code-line">MÃ PHÒNG<strong id="hostRoomCode"></strong></div>
+        <img id="hostRoomQr" class="room-qr" alt="Mã QR vào phòng" />
+        <a id="hostRoomLink" class="room-join-link" target="_blank" rel="noopener">Mở link tham gia</a>
+        <p id="hostRoomStatus" class="room-network-hint"></p>
+        <h3>Phòng chờ • người chơi đã vào</h3>
+        <ol id="hostRoomPlayers" class="room-player-list"></ol>
+        <h3>Bảng xếp hạng trực tiếp</h3>
+        <div id="hostRoomBoard" class="room-leaderboard"></div>
+        <button class="btn btn-primary btn-block hidden" id="btnEndHostRoom" type="button">Kết thúc trò chơi</button>
+        <section id="hostWinners" class="christmas-winners hidden" aria-live="polite">
+          <div class="game-tagline">🎄 CHIẾN DỊCH ĐÃ HOÀN THÀNH 🎄</div>
+          <h2>Chúc mừng Top 3!</h2>
+          <p class="join-helper">Vinh danh những người chơi có tổng điểm cao nhất.</p>
+          <div id="hostPodium" class="christmas-podium"></div>
+          <h3 class="final-leaderboard-title">Bảng xếp hạng toàn phòng</h3>
+          <div id="hostFinalBoard" class="room-leaderboard final-leaderboard"></div>
+          <button class="btn btn-ghost btn-block" id="btnPlayChristmasMusic" type="button">🔔 Phát lại nhạc chúc mừng</button>
+          <p id="christmasMusicStatus" class="join-helper" aria-live="polite">Nhạc chúc mừng sẽ phát khi chủ phòng chốt trò chơi.</p>
+        </section>
+        <button class="btn btn-primary btn-block" id="btnStartHostRoom" type="button">Bắt đầu trò chơi</button>
+        <button class="btn btn-ghost btn-block" id="btnExitHostRoom" type="button">Đóng phòng</button>
+      </section>
+    </main>
+  </div>
+  <script src="/createroom.js"></script>
+</body>
+</html>

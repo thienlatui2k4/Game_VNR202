@@ -8,13 +8,13 @@
   const LB_KEY = "vnr202_doimoi_leaderboard_v1";
   let quizQueue = [];
   let playerName = "Chiến sĩ Đổi Mới";
-  const roomApiBase = window.location.port === "8080"
-    ? `${window.location.protocol}//${window.location.hostname || "localhost"}:8081`
-    : window.location.origin;
+  const roomApiBase = window.location.origin;
   let roomClient = null;
   let roomPollId = null;
+  let roomEvents = null;
   let roomLastStage = null;
   let roomRenderPromise = Promise.resolve();
+  let soloCampaign = false;
   let mazePoints = 0;
   let puzzlePoints = 0;
   let puzzleFinished = false;
@@ -23,8 +23,16 @@
     return roomClient?.character || document.querySelector('input[name="playerCharacter"]:checked')?.value || "vn";
   }
 
+  function isRoomCampaign() {
+    return Boolean(roomClient && !roomClient.host && !soloCampaign);
+  }
+
   function characterName(character) {
-    return character === "us" ? "Lính Mỹ" : "Chiến sĩ Việt Nam";
+    return ({ us: "Lính Mỹ", medic: "Quân y Việt Nam", scout: "Trinh sát Việt Nam", pilot: "Phi công Mỹ", "medic-us": "Quân y Mỹ" })[character] || "Bộ đội Việt Nam";
+  }
+
+  function characterAvatar(character) {
+    return ({ us: "🪖🇺🇸", medic: "🩺🇻🇳", scout: "🧭🇻🇳", pilot: "🧑‍✈️🇺🇸", "medic-us": "➕🇺🇸" })[character] || "🪖🇻🇳";
   }
 
   // =========================================================================
@@ -33,6 +41,8 @@
   function showMgScreen(id) {
     $$("main.screen").forEach((el) => el.classList.remove("active"));
     $(`#${id}`).classList.add("active");
+    const audioScene = ({ screenLobby: "lobby", screenBriefing: "lobby", screenB52: "b52", screenMaze: "maze", screenPuzzle: "puzzle" })[id] || null;
+    window.VNR202Audio?.setScene(audioScene);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -102,6 +112,7 @@
   }
 
   function attachRoom(snapshot) {
+    soloCampaign = false;
     const myPlayer = snapshot.players.find(player => player.id === snapshot.playerId);
     roomClient = {
       code: snapshot.code,
@@ -113,11 +124,15 @@
     };
     document.querySelectorAll('input[name="playerCharacter"]').forEach(input => {
       input.checked = input.value === roomClient.character;
-      input.disabled = true;
+      input.disabled = false;
     });
     roomLastStage = null;
     rememberRoom();
     $("#roomLobbyCard").classList.remove("hidden");
+    $("#btnCheckRoom").classList.add("hidden");
+    $("#btnJoinRoom").classList.add("hidden");
+    $("#characterChoiceGroup").classList.add("hidden");
+    $(".player-entry-fields").classList.add("hidden");
     $("#roomCodeDisplay").textContent = snapshot.code;
     roomRenderPromise = roomRenderPromise.then(async () => {
       if (!$("#roomQr").dataset.room || $("#roomQr").dataset.room !== snapshot.code) {
@@ -127,7 +142,7 @@
           address = info.addresses?.[0] || address;
         } catch (_) {}
         const isLocalPage = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
-        const joinBase = isLocalPage ? `http://${address}:8081` : window.location.origin;
+        const joinBase = isLocalPage ? `http://${address}:3000` : window.location.origin;
         const joinUrl = `${joinBase}/?room=${snapshot.code}`;
         $("#roomJoinLink").href = joinUrl;
         $("#roomJoinLink").textContent = joinUrl;
@@ -145,10 +160,33 @@
     const sorted = [...snapshot.players].sort((a,b) => b.score - a.score || a.name.localeCompare(b.name, "vi"));
     target.innerHTML = sorted.map((player, index) => {
       const stageResult = player[stage];
-      const phase = stage === "maze" ? "Địa đạo" : "Địa đạo + ghép hình";
-      const score = stage === "maze" ? (stageResult?.points || 0) : player.score;
-      return `<div class="room-rank-row ${player.id === snapshot.playerId ? "is-me" : ""}"><strong>#${index + 1}</strong><span>${escapeHtml(player.name)}<br><small>${phase}${stageResult?.rank ? ` • hạng vòng ${stageResult.rank}` : " • đang chơi"}</small></span><span class="room-rank-points">${score} điểm</span></div>`;
+      const phase = stage === "b52" ? "Phòng không" : stage === "maze" ? "Địa đạo" : "Chiến dịch";
+      const b52Points = player.b52?.points || player.b52Progress?.points || 0;
+      const mazeRoundPoints = player.maze?.points || 0;
+      const puzzleRoundPoints = player.puzzle?.points || 0;
+      const progress = ({ lobby: "Đang chờ", b52: "Đang chơi vòng 1", maze: "Đang chơi vòng 2", puzzle: "Đang chơi vòng 3", done: "Đã xong 3 vòng" })[player.currentStage] || "Đang chơi";
+      const roundLabel = `${progress} · ${phase}${stageResult?.rank ? ` • hạng vòng ${stageResult.rank}` : ""}`;
+      return `<div class="room-rank-row ${player.id === snapshot.playerId ? "is-me" : ""}"><strong>#${index + 1}</strong><span>${escapeHtml(player.name)}<br><small>${roundLabel}</small><br><small>V1 ${b52Points}đ · V2 ${mazeRoundPoints}đ · V3 ${puzzleRoundPoints}đ</small></span><span class="room-rank-points">Tổng ${player.score || 0} điểm</span></div>`;
     }).join("");
+  }
+
+  function renderCampaignRoomBoard(snapshot) {
+    const board = $("#roomResultsBoard");
+    if (!board) return;
+    const sorted = [...snapshot.players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "vi"));
+    const stageNames = ({ lobby: "Đang chờ", b52: "Đang chơi vòng 1", maze: "Đang chơi vòng 2", puzzle: "Đang chơi vòng 3", done: "Đã xong 3 vòng" });
+    board.innerHTML = sorted.length
+      ? sorted.map((player, index) => `<div class="room-rank-row ${player.id === snapshot.playerId ? "is-me" : ""} ${index < 3 && snapshot.ended ? "is-podium" : ""}"><strong>#${index + 1}</strong><span><b>${escapeHtml(player.name)}</b><br><small>${stageNames[player.currentStage] || "Đang chơi"}${player.b52Progress ? ` · ${player.b52Progress.down}/68 B-52` : ""}</small><br><small>Vòng 1 ${player.b52?.points || player.b52Progress?.points || 0}đ · Vòng 2 ${player.maze?.points || 0}đ · Vòng 3 ${player.puzzle?.points || 0}đ</small></span><span class="room-rank-points">${player.score || 0} điểm</span></div>`).join("")
+      : `<p class="empty-note">Chưa có người chơi trong phòng.</p>`;
+    const finished = snapshot.players.filter(player => player.currentStage === "done").length;
+    $("#roomResultsStatus").textContent = snapshot.ended
+      ? `Chủ phòng đã kết thúc trò chơi · ${snapshot.players.length} người chơi · Top 3 đã chốt.`
+      : `${finished}/${snapshot.players.length} người đã hoàn thành 3 vòng · bảng xếp hạng đang cập nhật trực tiếp.`;
+    const me = snapshot.players.find(player => player.id === snapshot.playerId);
+    $("#roomResultsSummary").textContent = me
+      ? `Điểm của bạn: Vòng 1 ${me.b52?.points || 0}đ · Vòng 2 ${me.maze?.points || 0}đ · Vòng 3 ${me.puzzle?.points || 0}đ · Tổng ${me.score || 0} điểm.`
+      : "";
+    $("#roomResultsTitle").textContent = snapshot.ended ? "🏆 Bảng xếp hạng cuối cùng" : "🎉 Bạn đã hoàn thành 3 vòng!";
   }
 
   function updateRoomSnapshot(snapshot) {
@@ -156,65 +194,120 @@
     roomClient.host = snapshot.isHost;
     roomClient.seed = snapshot.seed;
     const list = $("#roomLobbyPlayers");
-    list.innerHTML = snapshot.players.map(player => `<li class="room-player-entry"><span class="room-avatar">${player.character === "us" ? "🪖🇺🇸" : "🪖🇻🇳"}</span><span><strong>${escapeHtml(player.name)}</strong><br><small>${characterName(player.character)}${player.id === snapshot.hostId ? " · chủ phòng" : ""}</small></span><span>✓</span></li>`).join("");
-    $("#roomNetworkHint").textContent = `${snapshot.players.length} người trong phòng • Mã ${snapshot.code} • Chọn tên và nhân vật trước khi vào.`;
+    list.innerHTML = snapshot.players.map(player => `<li class="room-player-entry"><span class="room-avatar">${characterAvatar(player.character)}</span><span><strong>${escapeHtml(player.name)}</strong><br><small>${characterName(player.character)}</small></span><span>✓</span></li>`).join("");
+    $("#roomNetworkHint").textContent = `${snapshot.players.length} người chơi đã vào • Mã ${snapshot.code}`;
+    $("#roomObserverTitle").classList.toggle("hidden", !roomClient.host);
+    $("#roomObserverStatus").classList.toggle("hidden", !roomClient.host);
+    $("#roomObserverBoard").classList.toggle("hidden", !roomClient.host);
+    const stageName = snapshot.ended ? "Đã kết thúc · Top 3 đã chốt" : ({ lobby: "Đang chờ người chơi", b52: "Vòng 1/3 · Phòng không", maze: "Vòng 2/3 · Địa đạo", puzzle: "Vòng 3/3 · Ghép hình", done: "Mọi người đã hoàn thành · chờ chốt kết quả" })[snapshot.stage] || snapshot.stage;
+    $("#roomObserverStatus").textContent = `${stageName} · ${snapshot.players.length} người chơi`;
+    const roomRanks = [...snapshot.players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "vi"));
+    $("#roomObserverBoard").innerHTML = roomRanks.length
+      ? roomRanks.map((player, index) => `<div class="room-rank-row"><strong>#${index + 1}</strong><span>${characterAvatar(player.character)} ${escapeHtml(player.name)}<br><small>${({ lobby: "Đang chờ", b52: "Đang chơi vòng 1", maze: "Đang chơi vòng 2", puzzle: "Đang chơi vòng 3", done: "Đã xong 3 vòng" })[player.currentStage] || ""} · V1 ${player.b52?.points || player.b52Progress?.points || 0}đ · V2 ${player.maze?.points || 0}đ · V3 ${player.puzzle?.points || 0}đ</small></span><span class="room-rank-points">Tổng ${player.score || 0} điểm</span></div>`).join("")
+      : `<p class="empty-note">Chưa có người chơi. Chia sẻ mã hoặc QR để mời mọi người.</p>`;
     $("#btnStartRoom").classList.toggle("hidden", !snapshot.isHost);
-    $("#btnStartRoom").disabled = snapshot.players.length < 2 || snapshot.stage !== "lobby";
-    $("#btnStartRoom").textContent = snapshot.stage === "lobby" ? `Bắt đầu thi đua (${snapshot.players.length} người)` : "Phòng đang thi đấu";
+    $("#btnStartRoom").disabled = snapshot.players.length < 1 || snapshot.stage !== "lobby";
+    $("#btnStartRoom").textContent = snapshot.stage === "lobby" ? `Bắt đầu trò chơi (${snapshot.players.length} người)` : "Đã bắt đầu · đang theo dõi";
+    $("#btnLeaveRoom").textContent = roomClient.host ? "Đóng phòng & nhập mã khác" : "Rời phòng & nhập mã khác";
+    $("#btnToRound2").classList.toggle("hidden", Boolean(roomClient));
+    $("#btnB52Restart").classList.toggle("hidden", Boolean(roomClient));
     renderRoomLeaderboard(snapshot, "#mazeRoomLeaderboard", "maze");
     renderRoomLeaderboard(snapshot, "#puzzleRoomLeaderboard", "puzzle");
+    renderRoomLeaderboard(snapshot, "#b52RoomLeaderboard", "b52");
+    $("#b52RoomScoreBox").classList.toggle("hidden", !roomClient || snapshot.stage === "lobby");
     $("#mazeRoomScoreBox").classList.toggle("hidden", !roomClient || snapshot.stage === "lobby");
     $("#puzzleRoomScoreBox").classList.toggle("hidden", !roomClient || snapshot.stage === "lobby");
 
     const mazeFinished = snapshot.players.filter(player => player.maze).length;
     const mazeAdvanceButton = $("#btnToRound3");
     if (snapshot.stage === "maze" && mazeOver) {
-      mazeAdvanceButton.disabled = !snapshot.isHost || mazeFinished < snapshot.players.length;
-      mazeAdvanceButton.textContent = snapshot.isHost
-        ? `Vào Vòng 3 (${mazeFinished}/${snapshot.players.length} đã xong) →`
-        : `Đợi chủ phòng chuyển Vòng 3 (${mazeFinished}/${snapshot.players.length})`;
+      mazeAdvanceButton.classList.toggle("hidden", Boolean(roomClient));
+      mazeAdvanceButton.disabled = Boolean(roomClient);
+      mazeAdvanceButton.textContent = `Đã xong ${mazeFinished}/${snapshot.players.length} người · Vòng 3 tự mở →`;
     }
     const myMaze = snapshot.players.find(player => player.id === snapshot.playerId)?.maze;
     if (myMaze) $("#mazeRankSummary").textContent = `Bạn xếp hạng ${myMaze.rank}, nhận ${myMaze.points} điểm.`;
 
     const myPuzzle = snapshot.players.find(player => player.id === snapshot.playerId)?.puzzle;
     if (myPuzzle) $("#puzzleRankSummary").textContent = `Bạn xếp hạng ${myPuzzle.rank}, nhận ${myPuzzle.points} điểm vòng 3.`;
+    renderCampaignRoomBoard(snapshot);
     syncRoomStage(snapshot);
   }
 
   function syncRoomStage(snapshot) {
-    if (snapshot.stage === roomLastStage) return;
-    roomLastStage = snapshot.stage;
-    if (snapshot.stage === "maze") {
+    if (snapshot.isHost) {
+      if (snapshot.stage !== "lobby") showMgScreen("screenLobby");
+      return;
+    }
+    const currentStage = snapshot.playerStage || snapshot.stage;
+    if (currentStage === "lobby") {
+      const returningFromCampaign = roomLastStage && roomLastStage !== "lobby";
+      soloCampaign = false;
+      roomLastStage = "lobby";
+      if (returningFromCampaign) {
+        b52StopAll();
+        clearInterval(mazeTimerId);
+        clearTimeout(mazeShotTimerId);
+        clearInterval(puzzleTimerId);
+        mazeTimerId = null;
+        mazeShotTimerId = null;
+        puzzleTimerId = null;
+        $("#b52WinOverlay").classList.add("hidden");
+        $("#mazeOverlay").classList.add("hidden");
+        $("#campaignWinOverlay").classList.add("hidden");
+        $("#roomLobbyMessage").textContent = "Chủ phòng đã tạo ván mới. Bạn vẫn ở trong phòng, chờ chủ phòng bắt đầu nhé.";
+        showMgScreen("screenLobby");
+      }
+      return;
+    }
+    if (currentStage === roomLastStage) return;
+    roomLastStage = currentStage;
+    soloCampaign = false;
+    if (currentStage === "b52") {
       playerName = snapshot.players.find(player => player.id === snapshot.playerId)?.name || playerName;
-      showMgScreen("screenMaze");
-      initMaze(snapshot.seed);
+      const me = snapshot.players.find(player => player.id === snapshot.playerId);
+      if (me?.b52) {
+        showMgScreen("screenB52");
+        b52StopAll();
+        b52Down = me.b52.down;
+        updateB52Hud();
+        b52Over = true;
+        clearInterval(b52TimerId);
+        $("#b52WinOverlay h2").textContent = "✅ ĐÃ HOÀN THÀNH VÒNG 1";
+        $("#b52WinStats").textContent = `Bạn bắn rơi ${me.b52.down}/68 B-52, nhận ${me.b52.points} điểm. Đang đợi mọi người hoàn thành Vòng 1.`;
+        $("#b52WinOverlay").classList.remove("hidden");
+      } else showRoundBriefing("b52");
+    } else if (currentStage === "maze") {
+      playerName = snapshot.players.find(player => player.id === snapshot.playerId)?.name || playerName;
       const me = snapshot.players.find(player => player.id === snapshot.playerId);
       if (me?.maze) {
+        showMgScreen("screenMaze");
         mazeOver = true;
-        $("#btnToRound3").classList.remove("hidden");
+        clearInterval(mazeTimerId);
+        mazeTimerId = null;
+        $("#btnToRound3").classList.toggle("hidden", Boolean(roomClient));
         $("#mazeOverlayTitle").textContent = "✅ ĐÃ HOÀN THÀNH MÊ CUNG";
-        $("#mazeOverlayDesc").textContent = `Bạn đã nhận ${me.maze.points} điểm ở hạng ${me.maze.rank}. Đang chờ các chiến sĩ khác.`;
+      $("#mazeOverlayDesc").textContent = `Bạn đã nhận ${me.maze.points} điểm ở hạng ${me.maze.rank}. Vòng 3 tự mở khi mọi người hoàn thành.`;
         $("#mazeOverlay").classList.remove("hidden");
-      }
-    } else if (snapshot.stage === "puzzle") {
+      } else showRoundBriefing("maze");
+    } else if (currentStage === "puzzle") {
       playerName = snapshot.players.find(player => player.id === snapshot.playerId)?.name || playerName;
       const me = snapshot.players.find(player => player.id === snapshot.playerId);
       mazePoints = me?.maze?.points || 0;
       mazeScore = mazePoints;
-      showMgScreen("screenPuzzle");
-      initPuzzle();
       if (me?.puzzle) {
+        showMgScreen("screenPuzzle");
+        initPuzzle();
         puzzleFinished = true;
+        clearInterval(puzzleTimerId);
+        puzzleTimerId = null;
         puzzlePoints = me.puzzle.points;
+        $("#campaignWinOverlay h2").textContent = me.puzzle.completed === false ? "⏱️ ĐÃ KẾT THÚC VÒNG 3" : "🏆 CHIẾN THẮNG TRỌN VẸN 3 VÒNG!";
         $("#campaignWinStats").textContent = `Bạn đã nhận ${me.puzzle.points} điểm vòng ghép hình. Đang chờ các chiến sĩ khác.`;
         $("#campaignWinOverlay").classList.remove("hidden");
-      }
-    } else if (snapshot.stage === "done") {
-      showMgScreen("screenPuzzle");
-      const sorted = [...snapshot.players].sort((a,b) => b.score - a.score);
-      $("#campaignWinStats").textContent = sorted.map((player,index) => `${index + 1}. ${player.name}: ${player.score} điểm`).join(" • ");
-      $("#campaignWinOverlay").classList.remove("hidden");
+      } else showRoundBriefing("puzzle");
+    } else if (currentStage === "done") {
+      showMgScreen("screenRoomLeaderboard");
     }
   }
 
@@ -227,23 +320,41 @@
       $("#roomLobbyMessage").textContent = error.message;
       clearInterval(roomPollId);
       roomPollId = null;
+      roomEvents?.close();
+      roomEvents = null;
     }
   }
 
   function startRoomPolling() {
     clearInterval(roomPollId);
-    roomPollId = setInterval(pollRoom, 1200);
+    roomEvents?.close();
+    roomEvents = null;
+    if (roomClient && window.EventSource) {
+      roomEvents = new EventSource(`/api/rooms/${roomClient.code}/events?playerId=${encodeURIComponent(roomClient.playerId)}`);
+      roomEvents.onmessage = event => {
+        try { updateRoomSnapshot(JSON.parse(event.data)); } catch (_) {}
+      };
+    }
+    // Slow polling remains as a fallback for networks that block event streams.
+    roomPollId = setInterval(pollRoom, 10_000);
   }
 
-  async function createRoom() {
+  async function checkRoomCode(code = $("#roomCodeInput").value) {
     try {
-      playerName = ($("#playerName").value || "").trim() || "Chủ phòng";
-      $("#roomLobbyMessage").textContent = "Đang tạo phòng…";
-      const character = document.querySelector('input[name="playerCharacter"]:checked')?.value || "vn";
-      const snapshot = await roomRequest("/api/rooms", "POST", { name: playerName, character });
-      attachRoom(snapshot);
-      $("#roomLobbyMessage").textContent = "Bạn là chủ phòng. Chia sẻ QR hoặc mã phòng để mọi người vào.";
-    } catch (error) { $("#roomLobbyMessage").textContent = error.message; }
+      const roomCode = String(code || "").trim().toUpperCase();
+      if (roomCode.length !== 6) throw new Error("Mã phòng cần có 6 ký tự.");
+      $("#roomCodeInput").value = roomCode;
+      $("#roomLobbyMessage").textContent = "Đang kiểm tra mã phòng…";
+      await roomRequest(`/api/rooms/${roomCode}/preview`);
+      $("#characterChoiceGroup").classList.remove("hidden");
+      $("#btnCheckRoom").classList.add("hidden");
+      $("#btnJoinRoom").classList.remove("hidden");
+      $("#roomLobbyMessage").textContent = "Đã tìm thấy phòng. Nhập tên, chọn nhân vật rồi vào sảnh chờ.";
+      return true;
+    } catch (error) {
+      $("#roomLobbyMessage").textContent = error.message;
+      return false;
+    }
   }
 
   async function joinRoom(code = $("#roomCodeInput").value) {
@@ -259,7 +370,11 @@
     } catch (error) { $("#roomLobbyMessage").textContent = error.message; }
   }
 
-  $("#btnCreateRoom").addEventListener("click", createRoom);
+  $("#btnCreateRoom").addEventListener("click", event => {
+    event.stopPropagation();
+    window.location.assign("/createroom");
+  });
+  $("#btnCheckRoom").addEventListener("click", () => checkRoomCode());
   $("#btnJoinRoom").addEventListener("click", () => joinRoom());
   $("#roomCodeInput").addEventListener("input", event => { event.target.value = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
   $("#btnStartRoom").addEventListener("click", async () => {
@@ -269,21 +384,63 @@
       await pollRoom();
     } catch (error) { $("#roomLobbyMessage").textContent = error.message; }
   });
-  const inviteCode = new URLSearchParams(window.location.search).get("room");
-  if (inviteCode) {
-    $("#roomCodeInput").value = inviteCode.toUpperCase();
-    $("#roomLobbyMessage").textContent = "Đã điền mã phòng từ QR. Nhập tên người chơi rồi bấm Vào phòng.";
-  } else {
+  $("#btnLeaveRoom").addEventListener("click", async () => {
+    if (!roomClient) return;
+    const oldRoom = roomClient;
     try {
-      const savedRoom = JSON.parse(sessionStorage.getItem("vnr202_room") || "null");
-      if (savedRoom?.code && savedRoom?.playerId) {
-        roomClient = savedRoom;
-        roomRequest(`/api/rooms/${savedRoom.code}?playerId=${encodeURIComponent(savedRoom.playerId)}`)
-          .then(attachRoom)
-          .catch(error => { $("#roomLobbyMessage").textContent = error.message; });
+      const action = oldRoom.host ? "close" : "leave";
+      await roomRequest(`/api/rooms/${oldRoom.code}/${action}`, "POST", { playerId: oldRoom.playerId });
+    } catch (error) {
+      if (error.message !== "Phòng đã đóng hoặc không tồn tại.") {
+        $("#roomLobbyMessage").textContent = error.message;
+        return;
       }
-    } catch (_) {}
-  }
+    }
+    clearInterval(roomPollId);
+    roomPollId = null;
+    roomEvents?.close();
+    roomEvents = null;
+    roomClient = null;
+    roomLastStage = null;
+    rememberRoom();
+    $("#roomLobbyCard").classList.add("hidden");
+    $(".player-entry-fields").classList.remove("hidden");
+    $("#characterChoiceGroup").classList.add("hidden");
+    $("#btnCheckRoom").classList.remove("hidden");
+    $("#btnJoinRoom").classList.add("hidden");
+    $("#roomCodeInput").value = "";
+    $("#roomLobbyMessage").textContent = "Đã thoát phòng. Nhập mã mới để tham gia phòng khác.";
+    $("#roomCodeInput").focus();
+  });
+  const inviteCode = new URLSearchParams(window.location.search).get("room");
+  const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+  const pageWasReloaded = navigationType === "reload";
+  try {
+    const savedRoom = JSON.parse(sessionStorage.getItem("vnr202_room") || "null");
+    const matchingSavedRoom = savedRoom?.code && savedRoom?.playerId && (!inviteCode || inviteCode.toUpperCase() === savedRoom.code);
+    if (matchingSavedRoom && pageWasReloaded) {
+      roomClient = savedRoom;
+      const endpoint = savedRoom.host
+        ? `/api/rooms/${savedRoom.code}?playerId=${encodeURIComponent(savedRoom.playerId)}`
+        : `/api/rooms/${savedRoom.code}/restart-player`;
+      const method = savedRoom.host ? "GET" : "POST";
+      roomRequest(endpoint, method, savedRoom.host ? null : { playerId: savedRoom.playerId })
+        .then(attachRoom)
+        .catch(error => {
+          sessionStorage.removeItem("vnr202_room");
+          roomClient = null;
+          $("#roomLobbyMessage").textContent = `${error.message} Nhập lại mã phòng để tham gia.`;
+        });
+    } else if (inviteCode) {
+      $("#roomCodeInput").value = inviteCode.toUpperCase();
+      checkRoomCode(inviteCode);
+    } else if (savedRoom?.code && savedRoom?.playerId) {
+      roomClient = savedRoom;
+      roomRequest(`/api/rooms/${savedRoom.code}?playerId=${encodeURIComponent(savedRoom.playerId)}`)
+        .then(attachRoom)
+        .catch(error => { $("#roomLobbyMessage").textContent = error.message; });
+    }
+  } catch (_) {}
 
   $("#btnClearBoard").addEventListener("click", () => {
     localStorage.removeItem(LB_KEY);
@@ -297,6 +454,7 @@
   // =========================================================================
   let modalCallback = null;
   let modalAnswered = false;
+  let modalCountdown = null;
 
   function nextQuestionFromBank() {
     if (quizQueue.length === 0) {
@@ -305,8 +463,9 @@
     return quizQueue.pop();
   }
 
-  function openQuizModal({ title, sub, rewardLabel, onComplete }) {
+  function openQuizModal({ title, sub, rewardLabel, onComplete, seconds = 0 }) {
     const q = nextQuestionFromBank();
+    clearInterval(modalCountdown);
     modalCallback = onComplete;
     modalAnswered = false;
 
@@ -318,6 +477,32 @@
     diff.className = `badge badge-diff ${q.difficulty}`;
     $("#mgQText").textContent = q.question;
     $("#mgFeedbackPanel").classList.add("hidden");
+    const timer = $("#mgQuizTimer");
+    timer.classList.toggle("hidden", !seconds);
+    $("#btnCloseMgModal").classList.toggle("hidden", Boolean(seconds));
+    if (seconds) {
+      let remaining = seconds;
+      $("#mgQuizSeconds").textContent = remaining;
+      timer.classList.remove("is-expired");
+      modalCountdown = setInterval(() => {
+        remaining--;
+        $("#mgQuizSeconds").textContent = Math.max(0, remaining);
+        if (remaining <= 0 && !modalAnswered) {
+          clearInterval(modalCountdown);
+          modalCountdown = null;
+          modalAnswered = true;
+          timer.classList.add("is-expired");
+          $$("#mgOptionsList .option-btn").forEach(button => { button.disabled = true; });
+          $("#mgFeedbackHeader").className = "feedback-header is-wrong";
+          $("#mgFeedbackStatus").textContent = "⌛ Hết giờ!";
+          $("#mgFeedbackReward").textContent = "Chốt vẫn khóa";
+          $("#mgFeedbackExplain").textContent = q.explanation + " Hết thời gian trả lời nên chốt vẫn khóa; lính chỉ di chuyển khi bạn di chuyển.";
+          $("#mgFeedbackSource").textContent = "Nguồn: " + q.source;
+          $("#mgFeedbackPanel").dataset.ok = "0";
+          $("#mgFeedbackPanel").classList.remove("hidden");
+        }
+      }, 1000);
+    }
 
     const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
     indexed.sort(() => Math.random() - 0.5);
@@ -332,12 +517,15 @@
       btn.addEventListener("click", () => {
         if (modalAnswered) return;
         modalAnswered = true;
+        clearInterval(modalCountdown);
+        modalCountdown = null;
         const buttons = $$("#mgOptionsList .option-btn");
         buttons.forEach((b, i) => {
           b.disabled = true;
           if (indexed[i].isCorrect) b.classList.add("correct");
           else if (i === idx) b.classList.add("wrong");
         });
+        window.VNR202Audio?.effect(opt.isCorrect ? "correct" : "wrong");
 
         const header = $("#mgFeedbackHeader");
         header.className = `feedback-header ${opt.isCorrect ? "is-correct" : "is-wrong"}`;
@@ -355,6 +543,8 @@
   }
 
   function closeQuizModal(triggerCallback) {
+    clearInterval(modalCountdown);
+    modalCountdown = null;
     $("#mgQuizModal").classList.add("hidden");
     if (triggerCallback && modalCallback) {
       const ok = $("#mgFeedbackPanel").dataset.ok === "1";
@@ -389,6 +579,7 @@
   let b52TimerId = null;
   let b52SpawnTimer = 0;
   let b52AdvanceTimerId = null;
+  let b52ProgressQueue = Promise.resolve();
 
   function formatMMSS(sec) {
     const m = Math.floor(sec / 60);
@@ -432,6 +623,7 @@
 
   function finishB52Round() {
     b52Over = true;
+    window.VNR202Audio?.effect("win");
     clearInterval(b52TimerId);
     b52TimerId = null;
     const totalPts = b52Down * POINTS_PER_B52;
@@ -441,7 +633,28 @@
       ? `Bạn đã bắn hạ đủ ${B52_TOTAL_PLANES} chiếc B-52, nhận ${totalPts.toLocaleString("vi-VN")} điểm. Đang chuyển sang Vòng 2...`
       : `Hết 3 phút: bạn bắn rơi ${b52Down}/${B52_TOTAL_PLANES} chiếc B-52 (${totalPts.toLocaleString("vi-VN")} điểm). Đang chuyển sang Vòng 2...`;
     $("#b52WinOverlay").classList.remove("hidden");
-    b52AdvanceTimerId = setTimeout(startRound2, 3500);
+    if (isRoomCampaign()) {
+      b52ProgressQueue
+        .then(() => roomRequest(`/api/rooms/${roomClient.code}/complete`, "POST", { playerId: roomClient.playerId, stage: "b52", b52Down }))
+        .then(snapshot => {
+          const me = snapshot.players.find(player => player.id === snapshot.playerId);
+          if (me?.b52) $("#b52WinStats").textContent = `Bạn bắn rơi ${me.b52.down}/68 B-52, nhận ${me.b52.points} điểm. Đang đợi mọi người hoàn thành Vòng 1.`;
+          updateRoomSnapshot(snapshot);
+        })
+        .catch(error => {
+          if (/Chỉ người chơi mới được ghi kết quả|không thuộc phòng|Phòng đã đóng|không tồn tại/i.test(error.message)) {
+            soloCampaign = true;
+            $("#b52WinStats").textContent = "Phiên phòng đã kết thúc. Vòng 1 đã chốt; đang chuyển sang Vòng 2 ở chế độ chơi thử…";
+            b52AdvanceTimerId = setTimeout(startRound2, 1800);
+            return;
+          }
+          $("#b52WinStats").textContent = `${error.message} Đang chuyển sang Vòng 2 ở chế độ chơi thử…`;
+          soloCampaign = true;
+          b52AdvanceTimerId = setTimeout(startRound2, 1800);
+        });
+    } else {
+      b52AdvanceTimerId = setTimeout(startRound2, 3500);
+    }
   }
 
   function updateB52Hud() {
@@ -449,6 +662,15 @@
     $("#b52DownCount").textContent = `${b52Down}/${B52_TOTAL_PLANES}`;
     $("#b52Score").textContent = (b52Down * POINTS_PER_B52).toLocaleString("vi-VN");
     $("#b52AmmoCount").textContent = `${b52Ammo} 🚀`;
+  }
+
+  function publishB52Progress() {
+    if (!isRoomCampaign() || b52Over) return;
+    const down = b52Down;
+    b52ProgressQueue = b52ProgressQueue
+      .then(() => roomRequest(`/api/rooms/${roomClient.code}/progress`, "POST", { playerId: roomClient.playerId, b52Down: down }))
+      .then(updateRoomSnapshot)
+      .catch(() => {});
   }
 
   function spawnB52(randomX = false) {
@@ -464,9 +686,11 @@
   function fireMissile() {
     if (b52Over) return;
     if (b52Ammo <= 0) {
+      window.VNR202Audio?.effect("empty");
       openB52ReloadQuiz();
       return;
     }
+    window.VNR202Audio?.effect("shoot");
     b52Ammo--;
     updateB52Hud();
     const rad = (b52AngleDeg * Math.PI) / 180;
@@ -590,7 +814,9 @@
               tilt: hit.dir * 0.25
             });
             b52Down++;
+            window.VNR202Audio?.effect("explosion");
             updateB52Hud();
+            publishB52Progress();
             if (b52Down >= B52_TOTAL_PLANES) {
               finishB52Round();
             }
@@ -784,12 +1010,22 @@
   // VÒNG 2: ĐỊA ĐẠO (MÊ CUNG 17x17)
   // =========================================================================
   const MAZE_SIZE = 17;
+  const MAZE_DURATION_SEC = 180;
   let mazeMap = [];
   let playerPos = { r: 1, c: 1 };
-  let enemyPos = { r: MAZE_SIZE - 2, c: MAZE_SIZE - 2 };
+  let enemyPos = { r: 1, c: 1 };
+  let enemyAppeared = false;
   let mazeSteps = 0;
   let mazeGatesOpened = 0;
+  let mazeLives = 3;
+  let mazeMovesUntilEnemy = 5;
+  let mazeQuestionBonus = 0;
   let mazeOver = false;
+  let mazeEnding = false;
+  let mazeShot = null;
+  let mazeShotTimerId = null;
+  let mazeTimerId = null;
+  let mazeTimeLeft = MAZE_DURATION_SEC;
   let mazeScore = 0;
   let mazeScoreRecorded = false;
 
@@ -834,6 +1070,8 @@
   }
 
   function initMaze(seed = roomClient?.seed) {
+    clearInterval(mazeTimerId);
+    clearTimeout(mazeShotTimerId);
     mazeMap = generateMaze(seed || Math.floor(Math.random() * 0xffffffff));
     playerPos = { r: 1, c: 1 };
     const distances = new Map([["1,1", 0]]);
@@ -848,36 +1086,54 @@
         }
       }
     }
-    const farCells = [...distances.entries()]
-      .filter(([key]) => key !== "1,1" && key !== `${MAZE_SIZE - 2},${MAZE_SIZE - 2}`)
-      .sort((a,b) => b[1] - a[1]);
-    const farthestDistance = farCells[0]?.[1] || 0;
-    const farthestCells = farCells.filter(([,distance]) => distance === farthestDistance);
-    const enemyCell = farthestCells[Math.floor(makeMazeRandom((seed || 1) ^ 0x9e3779b9)() * farthestCells.length)] || { r: MAZE_SIZE - 2, c: 1 };
-    const enemyCoords = enemyCell[0].split(",").map(Number);
-    enemyPos = { r: enemyCoords[0], c: enemyCoords[1] };
-    // Five locked tunnel gates force a few risky quiz stops during the chase.
+    // One pursuer waits at the entrance and only appears after five player steps.
+    enemyPos = { r: 1, c: 1 };
+    enemyAppeared = false;
+    // Spread quiz gates across the full tunnel route instead of clustering them.
     const gateRandom = makeMazeRandom((seed || 17) + 13579);
-    const gateCells = [...distances.keys()]
-      .filter(key => key !== "1,1" && key !== `${enemyPos.r},${enemyPos.c}` && key !== `${MAZE_SIZE - 2},${MAZE_SIZE - 2}`)
-      .sort(() => gateRandom() - 0.5);
-    gateCells.slice(0, 5).forEach(key => {
+    const gateCells = [...distances.entries()]
+      .filter(([key, distance]) => key !== "1,1" && key !== `${MAZE_SIZE - 2},${MAZE_SIZE - 2}` && distance >= 4)
+      .sort((a, b) => a[1] - b[1]);
+    const gateCount = Math.min(14, Math.max(10, Math.floor(gateCells.length / 9)));
+    const selectedGates = [];
+    for (let i = 0; i < gateCount; i++) {
+      const low = Math.floor(i * gateCells.length / gateCount);
+      const high = Math.max(low + 1, Math.floor((i + 1) * gateCells.length / gateCount));
+      const candidates = gateCells.slice(low, high);
+      if (candidates.length) selectedGates.push(candidates[Math.floor(gateRandom() * candidates.length)][0]);
+    }
+    selectedGates.forEach(key => {
       const [r,c] = key.split(",").map(Number);
       if (mazeMap[r][c] === 1) mazeMap[r][c] = 2;
     });
     mazeMap[MAZE_SIZE - 2][MAZE_SIZE - 2] = 3;
     mazeSteps = 0;
     mazeGatesOpened = 0;
+    mazeLives = 3;
+    mazeMovesUntilEnemy = 5;
+    mazeQuestionBonus = 0;
     mazeOver = false;
+    mazeEnding = false;
+    mazeShot = null;
+    mazeTimeLeft = MAZE_DURATION_SEC;
     mazeScore = 0;
     mazeScoreRecorded = false;
     $("#mazeOverlay").classList.add("hidden");
     $("#btnToRound3").classList.add("hidden");
-    $("#mazeRoomScoreBox").classList.toggle("hidden", !roomClient);
+    $("#btnMazePlayAgain").classList.remove("hidden");
+    $("#mazeTimer").textContent = formatMMSS(mazeTimeLeft);
+    updateMazeLifeHud();
+    $("#mazeBonusScore").textContent = "0";
+    $("#mazeRoomScoreBox").classList.toggle("hidden", !isRoomCampaign());
     const chosenRole = getPlayerCharacter();
-    const pursuerRole = chosenRole === "us" ? "vn" : "us";
-    $("#mazeRoleHint").textContent = `Bạn điều khiển ${characterName(chosenRole)}; ${characterName(pursuerRole)} truy đuổi phía sau. Tìm cửa thoát qua mê cung và các chốt câu hỏi.`;
+    $("#mazeRoleHint").textContent = `Bạn điều khiển ${characterName(chosenRole)}; một lính Mỹ sẽ xuất hiện từ cầu thang sau 5 bước rồi truy đuổi. Tìm cửa thoát qua mê cung và các chốt câu hỏi.`;
     renderMaze();
+    mazeTimerId = setInterval(() => {
+      if (mazeOver || mazeEnding) return;
+      mazeTimeLeft--;
+      $("#mazeTimer").textContent = formatMMSS(mazeTimeLeft);
+      if (mazeTimeLeft <= 0) finishMazeFailure("timeout");
+    }, 1000);
   }
 
   function soldierSprite(character) {
@@ -887,12 +1143,45 @@
     return '<svg viewBox="0 0 32 32" role="img" aria-label="Chiến sĩ Việt Nam"><path fill="#526d43" d="M8 17h16l4 13H4z"/><path fill="#708a53" d="M7 19 2 24l3 3 6-5m14-3 5 5-3 3-6-5"/><circle cx="16" cy="12" r="5.5" fill="#c8956f"/><path fill="#354c33" d="M8 10a8 7 0 0 1 16 0z"/><path fill="#c9b35a" d="M10 9h12v2H10z"/><path stroke="#222820" stroke-width="2" stroke-linecap="round" d="m21 18 8-5m-2 1 2 3"/></svg>';
   }
 
+  function updateMazeLifeHud() {
+    $("#mazeLives").textContent = `${"❤️".repeat(mazeLives)}${"🖤".repeat(3 - mazeLives)}`;
+    $("#mazeLives").setAttribute("aria-label", `${mazeLives} trên 3 mạng còn lại`);
+    $("#mazeBonusScore").textContent = mazeQuestionBonus.toLocaleString("vi-VN");
+  }
+
   function renderMaze() {
     $("#mazeSteps").textContent = mazeSteps;
     $("#mazeGates").textContent = mazeGatesOpened;
 
     const grid = $("#mazeGrid");
     grid.innerHTML = "";
+    const svgNS = "http://www.w3.org/2000/svg";
+    const mazeSvg = document.createElementNS(svgNS, "svg");
+    mazeSvg.setAttribute("class", "maze-map-svg");
+    mazeSvg.setAttribute("viewBox", `0 0 ${MAZE_SIZE} ${MAZE_SIZE}`);
+    mazeSvg.setAttribute("preserveAspectRatio", "none");
+    mazeSvg.setAttribute("aria-hidden", "true");
+    const tunnelCells = [];
+    const tunnelEdges = [];
+    for (let r = 0; r < MAZE_SIZE; r++) {
+      for (let c = 0; c < MAZE_SIZE; c++) {
+        if (mazeMap[r][c] === 0) continue;
+        tunnelCells.push(`M${c} ${r}h1v1h-1z`);
+        if (r === 0 || mazeMap[r - 1][c] === 0) tunnelEdges.push(`M${c} ${r}h1`);
+        if (r === MAZE_SIZE - 1 || mazeMap[r + 1][c] === 0) tunnelEdges.push(`M${c} ${r + 1}h1`);
+        if (c === 0 || mazeMap[r][c - 1] === 0) tunnelEdges.push(`M${c} ${r}v1`);
+        if (c === MAZE_SIZE - 1 || mazeMap[r][c + 1] === 0) tunnelEdges.push(`M${c + 1} ${r}v1`);
+      }
+    }
+    const floor = document.createElementNS(svgNS, "path");
+    floor.setAttribute("class", "maze-tunnel-floor");
+    floor.setAttribute("d", tunnelCells.join(""));
+    mazeSvg.appendChild(floor);
+    const edges = document.createElementNS(svgNS, "path");
+    edges.setAttribute("class", "maze-tunnel-walls");
+    edges.setAttribute("d", tunnelEdges.join(""));
+    mazeSvg.appendChild(edges);
+    grid.appendChild(mazeSvg);
     for (let r = 0; r < MAZE_SIZE; r++) {
       for (let c = 0; c < MAZE_SIZE; c++) {
         const cell = document.createElement("div");
@@ -903,95 +1192,190 @@
         if (playerPos.r === r && playerPos.c === c) {
           cls += "player";
           icon = soldierSprite(getPlayerCharacter());
-        } else if (enemyPos.r === r && enemyPos.c === c) {
+        } else if (enemyAppeared && enemyPos.r === r && enemyPos.c === c) {
           cls += "enemy";
-          icon = soldierSprite(getPlayerCharacter() === "us" ? "vn" : "us");
+          icon = soldierSprite("us");
+        } else if (r === 1 && c === 1) {
+          cls += "path start";
+          icon = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4v24M24 4v24M8 9h16M8 15h16M8 21h16M8 27h16" fill="none" stroke="#d9bd83" stroke-width="2.5" stroke-linecap="round"/><path d="M5 4h22" stroke="#6d5235" stroke-width="3" stroke-linecap="round"/></svg>';
         } else if (val === 0) {
           cls += "wall";
         } else if (val === 2) {
           cls += "gate";
-          icon = "❓";
+          icon = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 14v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#ffe7b5" stroke-width="3"/><rect x="7" y="13" width="18" height="15" rx="2" fill="#5d412b" stroke="#f0c66f" stroke-width="2"/><path d="M16 18v5" stroke="#ffe7b5" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="18" r="1.5" fill="#ffe7b5"/></svg>';
         } else if (val === 3) {
           cls += "exit";
-          icon = "🚪";
+          icon = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 28V14a10 10 0 0 1 20 0v14z" fill="#1d6270" stroke="#c6f7ff" stroke-width="2"/><path d="M9 27V15a7 7 0 0 1 14 0v12" fill="#8eeaff" opacity=".78"/><path d="M3 29h26" stroke="#f3d18c" stroke-width="2" stroke-linecap="round"/></svg>';
         } else {
           cls += "path";
         }
         cell.className = cls;
         cell.innerHTML = icon;
+        if (cls.includes("wall")) {
+          const contour = (r * 7 + c * 13) % 4;
+          cell.style.borderRadius = ["28% 12% 22% 16%", "15% 30% 13% 24%", "22% 16% 31% 12%", "12% 24% 18% 30%"][contour];
+        } else if (cls.includes("path") && !cls.includes("player")) {
+          const contour = (r * 11 + c * 5) % 3;
+          cell.style.borderRadius = ["42% 24% 36% 21%", "24% 43% 20% 37%", "35% 28% 43% 23%"][contour];
+        }
+        cell.title = cls.includes("player") ? "Bạn đang ở đây" : cls.includes("enemy") ? "Lính truy đuổi" : cls.includes("gate") ? "Chốt khóa: cần trả lời câu hỏi" : cls.includes("exit") ? "Lối thoát" : "";
         grid.appendChild(cell);
       }
+    }
+    if (mazeShot) {
+      const shotLayer = document.createElement("div");
+      shotLayer.className = "maze-shot-layer";
+      shotLayer.innerHTML = `<span class="maze-shot" style="--shot-x:${((mazeShot.from.c + 0.5) / MAZE_SIZE) * 100}%;--shot-y:${((mazeShot.from.r + 0.5) / MAZE_SIZE) * 100}%;--target-x:${((mazeShot.to.c + 0.5) / MAZE_SIZE) * 100}%;--target-y:${((mazeShot.to.r + 0.5) / MAZE_SIZE) * 100}%"></span>`;
+      grid.appendChild(shotLayer);
     }
   }
 
   function moveMazeEnemy() {
+    if (!enemyAppeared) return;
+    const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
     const queue = [{ r: enemyPos.r, c: enemyPos.c, firstStep: null }];
     const visited = new Set([`${enemyPos.r},${enemyPos.c}`]);
-    const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
-
     let chosen = null;
-    while (queue.length > 0) {
-      const cur = queue.shift();
-      if (cur.r === playerPos.r && cur.c === playerPos.c) {
-        chosen = cur.firstStep;
-        break;
-      }
+    for (let i = 0; i < queue.length; i++) {
+      const cur = queue[i];
+      if (cur.r === playerPos.r && cur.c === playerPos.c) { chosen = cur.firstStep; break; }
       for (const [dr, dc] of dirs) {
-        const nr = cur.r + dr;
-        const nc = cur.c + dc;
-        const key = `${nr},${nc}`;
+        const nr = cur.r + dr, nc = cur.c + dc, key = `${nr},${nc}`;
         if (nr >= 0 && nr < MAZE_SIZE && nc >= 0 && nc < MAZE_SIZE && mazeMap[nr][nc] !== 0 && !visited.has(key)) {
           visited.add(key);
           queue.push({ r: nr, c: nc, firstStep: cur.firstStep || { r: nr, c: nc } });
         }
       }
     }
-
     if (chosen) enemyPos = chosen;
   }
 
+  function advanceMazeEnemyAfterPlayerStep() {
+    if (!enemyAppeared) {
+      mazeMovesUntilEnemy--;
+      if (mazeMovesUntilEnemy <= 0) enemyAppeared = true;
+    } else moveMazeEnemy();
+  }
+
+  function enemyHasLineOfFire() {
+    if (!enemyAppeared) return null;
+    if (enemyPos.r === playerPos.r) {
+      const step = Math.sign(playerPos.c - enemyPos.c);
+      for (let c = enemyPos.c + step; c !== playerPos.c; c += step) {
+        if (mazeMap[enemyPos.r][c] === 0 || mazeMap[enemyPos.r][c] === 2) return null;
+      }
+      return enemyPos;
+    }
+    if (enemyPos.c === playerPos.c) {
+      const step = Math.sign(playerPos.r - enemyPos.r);
+      for (let r = enemyPos.r + step; r !== playerPos.r; r += step) {
+        if (mazeMap[r][enemyPos.c] === 0 || mazeMap[r][enemyPos.c] === 2) return null;
+      }
+      return enemyPos;
+    }
+    return null;
+  }
+
+  function finishMazeFailure(reason) {
+    if (mazeOver) return;
+    if (!$("#mgQuizModal").classList.contains("hidden")) closeQuizModal(false);
+    const caught = reason === "caught" || reason === "shot";
+    if (caught) {
+      mazeLives = Math.max(0, mazeLives - 1);
+      updateMazeLifeHud();
+      window.VNR202Audio?.effect("caught");
+      if (mazeLives > 0) {
+        mazeEnding = false;
+        mazeShot = null;
+        playerPos = { r: 1, c: 1 };
+        mazeSteps = 0;
+        enemyAppeared = false;
+        enemyPos = { r: 1, c: 1 };
+        mazeMovesUntilEnemy = 5;
+        $("#mazeRoleHint").textContent = `Bạn mất 1 mạng và quay lại đầu mê cung. Còn ${mazeLives} mạng; thời gian và ${mazeQuestionBonus} điểm thưởng câu hỏi được giữ lại.`;
+        renderMaze();
+        return;
+      }
+    } else if (reason === "timeout") {
+      mazeLives = 0;
+      updateMazeLifeHud();
+    }
+    mazeOver = true;
+    mazeEnding = false;
+    clearInterval(mazeTimerId);
+    mazeTimerId = null;
+    clearTimeout(mazeShotTimerId);
+    mazeShot = null;
+    if (!caught) window.VNR202Audio?.effect("wrong");
+    $("#btnToRound3").classList.toggle("hidden", isRoomCampaign());
+    $("#btnMazePlayAgain").classList.toggle("hidden", isRoomCampaign());
+    $("#mazeOverlayTitle").textContent = caught ? "💔 HẾT 3 MẠNG!" : "⌛ HẾT 3 PHÚT VÒNG 2!";
+    $("#mazeOverlayDesc").textContent = caught
+      ? `Bạn đã mất cả 3 mạng vì lính Mỹ. Giữ lại ${mazeQuestionBonus} điểm thưởng câu hỏi; đang chuyển sang phần giới thiệu Vòng 3…`
+      : `Bạn đã hết thời gian. Điểm thưởng câu hỏi vòng 2: ${mazeQuestionBonus} điểm. Đang chốt kết quả…`;
+    $("#mazeOverlay").classList.remove("hidden");
+    renderMaze();
+    finishMazeScore(false).then(() => {
+      if (!isRoomCampaign()) setTimeout(() => showRoundBriefing("puzzle"), 1800);
+    });
+  }
+
+  function shootMazePlayer() {
+    if (mazeOver || mazeEnding) return;
+    mazeEnding = true;
+    const attacker = enemyHasLineOfFire() || enemyPos;
+    mazeShot = { from: { ...attacker }, to: { ...playerPos } };
+    window.VNR202Audio?.effect("enemy-shot");
+    renderMaze();
+    mazeShotTimerId = setTimeout(() => finishMazeFailure("shot"), 380);
+  }
+
   function checkMazeEnd() {
-    if (playerPos.r === enemyPos.r && playerPos.c === enemyPos.c) {
-      mazeOver = true;
-      $("#btnToRound3").classList.add("hidden");
-      const pursuer = characterName(getPlayerCharacter() === "us" ? "vn" : "us");
-      $("#mazeOverlayTitle").textContent = `💥 ${pursuer.toUpperCase()} BẮT KỊP!`;
-      $("#mazeOverlayDesc").textContent = `Bạn đã đi được ${mazeSteps} bước và mở ${mazeGatesOpened} chốt câu hỏi. Hãy thử lại!`;
-      $("#mazeOverlay").classList.remove("hidden");
+    if (mazeOver || mazeEnding) return true;
+    if (enemyAppeared && playerPos.r === enemyPos.r && playerPos.c === enemyPos.c) {
+      finishMazeFailure("caught");
       return true;
     }
     if (mazeMap[playerPos.r][playerPos.c] === 3) {
       mazeOver = true;
-      $("#btnToRound3").classList.remove("hidden");
+      clearInterval(mazeTimerId);
+      mazeTimerId = null;
+      window.VNR202Audio?.effect("escape");
+      $("#btnToRound3").classList.toggle("hidden", isRoomCampaign());
+      $("#btnMazePlayAgain").classList.toggle("hidden", isRoomCampaign());
       $("#mazeOverlayTitle").textContent = "🎉 HOÀN THÀNH VÒNG 2: THOÁT KHỎI ĐỊA ĐẠO!";
       $("#mazeOverlayDesc").textContent = `Bạn đã vượt qua ${mazeGatesOpened} chốt trong ${mazeSteps} bước. Đang xếp hạng…`;
       $("#mazeOverlay").classList.remove("hidden");
       finishMazeScore();
       return true;
     }
+    if (enemyHasLineOfFire()) {
+      shootMazePlayer();
+      return true;
+    }
     return false;
   }
 
-  async function finishMazeScore() {
+  async function finishMazeScore(completed = true) {
     if (mazeScoreRecorded) return;
     mazeScoreRecorded = true;
     let rank = 1;
-    mazeScore = 1000;
-    if (roomClient) {
+    mazeScore = (completed ? 1000 : 0) + mazeQuestionBonus;
+    if (isRoomCampaign()) {
       try {
-        const snapshot = await roomRequest(`/api/rooms/${roomClient.code}/complete`, "POST", { playerId: roomClient.playerId, stage: "maze" });
+        const snapshot = await roomRequest(`/api/rooms/${roomClient.code}/complete`, "POST", { playerId: roomClient.playerId, stage: "maze", completed, bonusPoints: mazeQuestionBonus });
         const me = snapshot.players.find(player => player.id === snapshot.playerId);
         rank = me?.maze?.rank || 1;
-        mazeScore = me?.maze?.points ?? 1000;
+        mazeScore = me?.maze?.points ?? mazeScore;
         updateRoomSnapshot(snapshot);
       } catch (error) {
-        $("#mazeRankSummary").textContent = `${error.message} Điểm tạm tính: 1000.`;
+        $("#mazeRankSummary").textContent = `${error.message} Điểm tạm tính: ${mazeScore}.`;
       }
     }
-    $("#mazeRankSummary").textContent = roomClient
-      ? `Bạn về hạng ${rank}, nhận ${mazeScore} điểm. Mỗi thứ hạng sau giảm 5 điểm.`
-      : `Bạn hoàn thành đầu tiên: +${mazeScore} điểm.`;
-    $("#mazeOverlayDesc").textContent = `Vượt ${mazeGatesOpened} chốt trong ${mazeSteps} bước • Hạng ${rank} • ${mazeScore} điểm. ${roomClient ? "Chờ chủ phòng đưa mọi người sang Vòng 3." : "Sẵn sàng tiến vào Vòng 3!"}`;
+    $("#mazeRankSummary").textContent = isRoomCampaign()
+      ? `Bạn về hạng ${rank}, nhận ${mazeScore} điểm vòng 2. Mỗi hạng sau giảm 5 điểm.`
+      : completed ? `Bạn hoàn thành vòng 2, nhận ${mazeScore} điểm gồm thưởng câu hỏi.` : `Vòng 2 kết thúc, giữ lại ${mazeQuestionBonus} điểm từ câu trả lời đúng.`;
+    $("#mazeOverlayDesc").textContent = `${completed ? `Vượt ${mazeGatesOpened} chốt trong ${mazeSteps} bước` : "Lượt chơi vòng 2 đã kết thúc"} • Hạng ${rank} • ${mazeScore} điểm. ${isRoomCampaign() ? "Vòng 3 tự mở khi mọi người kết thúc vòng 2." : "Bạn có thể tiếp tục Vòng 3."}`;
   }
 
   function attemptMazeMove(dir) {
@@ -1001,31 +1385,39 @@
 
     const nr = playerPos.r + delta[0];
     const nc = playerPos.c + delta[1];
-    if (nr < 0 || nr >= MAZE_SIZE || nc < 0 || nc >= MAZE_SIZE || mazeMap[nr][nc] === 0) return;
+    if (nr < 0 || nr >= MAZE_SIZE || nc < 0 || nc >= MAZE_SIZE || mazeMap[nr][nc] === 0) {
+      window.VNR202Audio?.effect("bump");
+      return;
+    }
 
     const targetVal = mazeMap[nr][nc];
     if (targetVal === 2) {
       openQuizModal({
         title: "Chốt chặn Địa đạo!",
-        sub: "Trả lời ĐÚNG để mở đường đi tiếp. Trả lời SAI bạn phải đứng tại chỗ (địch vẫn tiến 1 bước)!",
-        rewardLabel: "Mở khóa đường hầm 🔓",
+        sub: "Trả lời ĐÚNG để mở đường đi tiếp và nhận 100 điểm. Trả lời SAI thì chốt vẫn khóa; lính chỉ di chuyển khi bạn bước đi.",
+        rewardLabel: "Mở khóa đường hầm 🔓 +100 điểm",
+        seconds: 15,
         onComplete: (ok) => {
           if (ok) {
+            window.VNR202Audio?.effect("gate");
             mazeMap[nr][nc] = 1;
             mazeGatesOpened++;
+            mazeQuestionBonus += 100;
+            updateMazeLifeHud();
             playerPos = { r: nr, c: nc };
             mazeSteps++;
+            advanceMazeEnemyAfterPlayerStep();
           }
-          moveMazeEnemy();
           renderMaze();
           checkMazeEnd();
         }
       });
     } else {
+      window.VNR202Audio?.effect("step");
       playerPos = { r: nr, c: nc };
       mazeSteps++;
       if (!checkMazeEnd()) {
-        moveMazeEnemy();
+        advanceMazeEnemyAfterPlayerStep();
         renderMaze();
         checkMazeEnd();
       } else {
@@ -1037,24 +1429,47 @@
   $$(".dpad-btn").forEach((btn) => {
     btn.addEventListener("click", () => attemptMazeMove(btn.dataset.dir));
   });
-  $("#btnMazeReset").addEventListener("click", initMaze);
+  $("#btnMazeReset").addEventListener("click", () => {
+    const remaining = mazeTimeLeft;
+    initMaze();
+    mazeTimeLeft = remaining;
+    $("#mazeTimer").textContent = formatMMSS(mazeTimeLeft);
+  });
   $("#btnMazePlayAgain").addEventListener("click", initMaze);
 
   // =========================================================================
   // VÒNG 3: GHÉP HÌNH 3x3 & ĐOÁN TÊN ẢNH
   // =========================================================================
+  const PUZZLE_DURATION_SEC = 300;
   let puzzleTiles = [0,1,2,3,4,5,6,7,8];
   let puzzleMoves = 10;
+  let puzzleTimeLeft = PUZZLE_DURATION_SEC;
+  let puzzleTimerId = null;
 
   function initPuzzle() {
+    clearInterval(puzzleTimerId);
     puzzleMoves = 10;
+    puzzleTimeLeft = PUZZLE_DURATION_SEC;
     puzzlePoints = 0;
     puzzleFinished = false;
+    $("#puzzleTimer").textContent = formatMMSS(puzzleTimeLeft);
     $("#puzzleGuessSelect").value = "";
     $("#puzzleResultMsg").classList.add("hidden");
     $("#campaignWinOverlay").classList.add("hidden");
     shufflePuzzleSolvable();
     renderPuzzle();
+    puzzleTimerId = setInterval(() => {
+      if (puzzleFinished) return;
+      puzzleTimeLeft--;
+      $("#puzzleTimer").textContent = formatMMSS(puzzleTimeLeft);
+      if (puzzleTimeLeft <= 0) {
+        if (!$("#mgQuizModal").classList.contains("hidden")) closeQuizModal(false);
+        $("#campaignWinOverlay h2").textContent = "⌛ HẾT 5 PHÚT VÒNG 3!";
+        $("#campaignWinStats").textContent = "Hết giờ ghép hình. Kết quả vòng 3 được chốt 0 điểm.";
+        $("#campaignWinOverlay").classList.remove("hidden");
+        finishPuzzleScore(false);
+      }
+    }, 1000);
   }
 
   function shufflePuzzleSolvable() {
@@ -1090,13 +1505,25 @@
   }
 
   function renderPuzzle() {
+    const puzzleSolved = countPuzzleCorrect() === 8;
     $("#puzzleMoves").textContent = puzzleMoves;
     $("#puzzleCorrectCount").textContent = `${countPuzzleCorrect()} / 8`;
+    $("#puzzleGuessSelect").disabled = !puzzleSolved || puzzleFinished;
+    $("#btnPuzzleCheckName").disabled = !puzzleSolved || puzzleFinished;
 
     const grid = $("#puzzleGrid");
     grid.innerHTML = "";
+    grid.classList.toggle("is-solved", puzzleSolved);
     if ($("#togglePuzzleNumbers").checked) grid.classList.remove("hide-nums");
     else grid.classList.add("hide-nums");
+
+    if (puzzleSolved) {
+      const reveal = document.createElement("div");
+      reveal.className = "puzzle-complete-reveal";
+      reveal.innerHTML = '<span class="puzzle-reveal-label">ẢNH MẪU ĐÃ GHÉP HOÀN CHỈNH</span><img class="puzzle-complete-image" src="/assets/dinh-doc-lap.jpg" alt="Xe tăng tiến vào Dinh Độc Lập ngày 30 tháng 4 năm 1975" />';
+      grid.appendChild(reveal);
+      return;
+    }
 
     puzzleTiles.forEach((pieceId, posIdx) => {
       const tile = document.createElement("button");
@@ -1127,17 +1554,18 @@
 
     [puzzleTiles[emptyIdx], puzzleTiles[posIdx]] = [puzzleTiles[posIdx], puzzleTiles[emptyIdx]];
     puzzleMoves--;
+    window.VNR202Audio?.effect("tile");
     renderPuzzle();
   }
 
   function openPuzzleEarnQuiz() {
     openQuizModal({
-      title: "Nhận thêm lượt di chuyển (+5 lượt)",
-      sub: "Trả lời đúng câu hỏi VNR202 để nhận thêm 5 lượt ghép hình!",
-      rewardLabel: "+5 Lượt di chuyển 🧩",
+      title: "Nhận thêm lượt di chuyển (+20 lượt)",
+      sub: "Trả lời đúng câu hỏi VNR202 để nhận thêm 20 lượt ghép hình!",
+      rewardLabel: "+20 Lượt di chuyển 🧩",
       onComplete: (ok) => {
         if (ok) {
-          puzzleMoves += 5;
+          puzzleMoves += 20;
           renderPuzzle();
         }
       }
@@ -1145,11 +1573,23 @@
   }
 
   $("#btnPuzzleEarnMoves").addEventListener("click", openPuzzleEarnQuiz);
-  $("#btnPuzzleShuffle").addEventListener("click", initPuzzle);
+  $("#btnPuzzleShuffle").addEventListener("click", () => {
+    if (puzzleFinished) return;
+    puzzleMoves = 10;
+    shufflePuzzleSolvable();
+    renderPuzzle();
+  });
   $("#togglePuzzleNumbers").addEventListener("change", renderPuzzle);
 
   $("#btnPuzzleCheckName").addEventListener("click", () => {
     if (puzzleFinished) return;
+    if (countPuzzleCorrect() !== 8) {
+      const msg = $("#puzzleResultMsg");
+      msg.classList.remove("hidden", "ok");
+      msg.classList.add("err");
+      msg.textContent = "Hãy ghép đúng toàn bộ bức ảnh trước, rồi mới đoán tên nhé!";
+      return;
+    }
     const val = $("#puzzleGuessSelect").value;
     const msg = $("#puzzleResultMsg");
     msg.classList.remove("hidden", "ok", "err");
@@ -1160,33 +1600,34 @@
       return;
     }
     if (val === "correct") {
-      const solved = countPuzzleCorrect() === 8;
+      window.VNR202Audio?.effect("correct");
       msg.classList.add("ok");
-      if (solved) {
-        msg.textContent = "🎉 Chính xác! Đang chốt thứ hạng và điểm vòng 3…";
-        $("#campaignWinOverlay").classList.remove("hidden");
-        finishPuzzleScore();
-      } else {
-        msg.textContent = "✓ Chính xác tên ảnh: Xe tăng Quân Giải phóng tiến vào Dinh Độc Lập (30/4/1975)! Hãy ghép đủ 8/8 mảnh để hoàn thành Vòng 3 nhé.";
-      }
+      msg.textContent = "🎉 Chính xác! Đang chốt thứ hạng và điểm vòng 3…";
+      $("#campaignWinOverlay").classList.remove("hidden");
+      finishPuzzleScore(true);
     } else {
+      window.VNR202Audio?.effect("wrong");
       msg.classList.add("err");
       msg.textContent = "✕ Chưa đúng tên bức ảnh! Gợi ý: Quan sát cánh cổng sắt và chiếc xe tăng mang cờ Mặt trận Dân tộc Giải phóng.";
     }
   });
 
-  async function finishPuzzleScore() {
+  async function finishPuzzleScore(completed = true) {
     if (puzzleFinished) return;
     puzzleFinished = true;
+    clearInterval(puzzleTimerId);
+    puzzleTimerId = null;
+    window.VNR202Audio?.effect("win");
     let rank = 1;
-    puzzlePoints = 900;
+    puzzlePoints = completed ? 900 : 0;
+    $("#campaignWinOverlay h2").textContent = completed ? "🏆 HOÀN THÀNH VÒNG 3!" : "⌛ HẾT GIỜ VÒNG 3!";
     let finalRoomSummary = "";
-    if (roomClient) {
+    if (isRoomCampaign()) {
       try {
-        const snapshot = await roomRequest(`/api/rooms/${roomClient.code}/complete`, "POST", { playerId: roomClient.playerId, stage: "puzzle" });
+        const snapshot = await roomRequest(`/api/rooms/${roomClient.code}/complete`, "POST", { playerId: roomClient.playerId, stage: "puzzle", completed });
         const me = snapshot.players.find(player => player.id === snapshot.playerId);
         rank = me?.puzzle?.rank || 1;
-        puzzlePoints = me?.puzzle?.points ?? 900;
+        puzzlePoints = me?.puzzle?.points ?? puzzlePoints;
         if (snapshot.stage === "done") {
           finalRoomSummary = [...snapshot.players].sort((a,b) => b.score - a.score)
             .map((player,index) => `${index + 1}. ${player.name}: ${player.score} điểm`).join(" • ");
@@ -1196,12 +1637,12 @@
     }
     const b52Score = b52Down * POINTS_PER_B52;
     const totalScore = b52Score + mazeScore + puzzlePoints;
-    $("#puzzleRankSummary").textContent = roomClient
+    $("#puzzleRankSummary").textContent = isRoomCampaign()
       ? `Bạn về hạng ${rank}, nhận ${puzzlePoints} điểm vòng 3. Tổng điểm: ${totalScore}.`
       : `Hoàn thành vòng ghép hình: +${puzzlePoints} điểm.`;
-    $("#campaignWinStats").textContent = finalRoomSummary || (roomClient
-      ? `Chúc mừng ${playerName}! Vòng 2: ${mazeScore}đ • Vòng 3: ${puzzlePoints}đ • Tổng: ${totalScore} điểm. Đang chờ các chiến sĩ khác hoàn thành.`
-      : `Chúc mừng ${playerName}! Vòng 1: ${b52Score}đ • Vòng 2: ${mazeScore}đ • Vòng 3: ${puzzlePoints}đ • Tổng: ${totalScore} điểm.`);
+    $("#campaignWinStats").textContent = finalRoomSummary || (isRoomCampaign()
+      ? `${completed ? `Chúc mừng ${playerName}!` : `Hết giờ, ${playerName}!`} Vòng 2: ${mazeScore}đ • Vòng 3: ${puzzlePoints}đ • Tổng: ${totalScore} điểm. ${completed ? "Đang chờ các chiến sĩ khác hoàn thành." : "Đang chốt kết quả phòng."}`
+      : `${completed ? `Chúc mừng ${playerName}!` : `Hết giờ, ${playerName}!`} Vòng 1: ${b52Score}đ • Vòng 2: ${mazeScore}đ • Vòng 3: ${puzzlePoints}đ • Tổng: ${totalScore} điểm.`);
     saveLeaderboard({ name: playerName, score: totalScore, b52: b52Down, maze: mazeScore, puzzle: puzzlePoints, date: Date.now() });
     renderLeaderboard();
   }
@@ -1209,23 +1650,84 @@
   // =========================================================================
   // LAUNCHERS & KEYBOARD SHORTCUTS
   // =========================================================================
+  const ROUND_BRIEFINGS = {
+    b52: {
+      round: "VÒNG 1 / 3 • PHÒNG KHÔNG",
+      emblem: "🚀",
+      title: "Bắn hạ máy bay B-52",
+      description: "Bảo vệ bầu trời trong 3 phút. Máy bay sẽ liên tục bay qua trận địa; hãy căn góc thật chuẩn và phối hợp trả lời câu hỏi để tiếp tục chiến đấu.",
+      goal: "Bắn hạ càng nhiều trong tổng số 68 máy bay B-52 càng tốt.",
+      controls: "Dùng thanh trượt hoặc phím ← → để chỉnh góc; nhấn Space hoặc bấm vào bầu trời để bắn.",
+      reward: "Mỗi máy bay bị hạ nhận 20 điểm. Trả lời đúng câu hỏi nạp thêm 5 quả đạn."
+    },
+    maze: {
+      round: "VÒNG 2 / 3 • ĐỊA ĐẠO",
+      emblem: "🕳️",
+      title: "Vượt địa đạo",
+      description: "Tìm đường qua mê cung địa đạo trước khi hết 3 phút. Một lính Mỹ bắt đầu truy đuổi sau 5 bước; bạn có 3 mạng.",
+      goal: "Tìm lối thoát. Hết 3 mạng hoặc hết giờ thì chốt kết quả và chuyển sang vòng kế tiếp.",
+      controls: "Dùng W A S D, phím mũi tên hoặc các nút điều hướng trên màn hình.",
+      reward: "Mỗi câu hỏi đúng ở chốt địa đạo cộng 100 điểm; điểm này vẫn được giữ khi hết mạng."
+    },
+    puzzle: {
+      round: "VÒNG 3 / 3 • GIẢI MÃ LỊCH SỬ",
+      emblem: "🧩",
+      title: "Ghép hình và đoán ảnh",
+      description: "Hoàn thành bức ghép trong 5 phút, sau đó chọn đúng tên sự kiện lịch sử trong ảnh.",
+      goal: "Ghép đủ 8 mảnh vào đúng vị trí rồi trả lời câu hỏi nhận diện bức ảnh.",
+      controls: "Bấm một mảnh nằm cạnh ô trống để di chuyển; dùng các nút mảnh ghép trên màn hình.",
+      reward: "Trả lời đúng tên ảnh nhận điểm vòng 3; thứ hạng sau giảm 5 điểm mỗi bậc."
+    }
+  };
+  let briefingStage = "b52";
+
+  function showRoundBriefing(stage) {
+    briefingStage = stage;
+    const briefing = ROUND_BRIEFINGS[stage];
+    if (!briefing) return;
+    $("#briefingRound").textContent = briefing.round;
+    $("#briefingEmblem").textContent = briefing.emblem;
+    $("#briefingTitle").textContent = briefing.title;
+    $("#briefingDescription").textContent = briefing.description;
+    $("#briefingGoal").textContent = briefing.goal;
+    $("#briefingControls").textContent = briefing.controls;
+    $("#briefingReward").textContent = briefing.reward;
+    $("#btnBriefingStart").textContent = `Bắt đầu ${briefing.round.split("•")[0].trim()} →`;
+    showMgScreen("screenBriefing");
+  }
+
+  function startBriefingRound() {
+    if (briefingStage === "b52") {
+      showMgScreen("screenB52");
+      initB52();
+    } else if (briefingStage === "maze") {
+      b52StopAll();
+      showMgScreen("screenMaze");
+      initMaze(roomClient?.seed);
+    } else if (briefingStage === "puzzle") {
+      b52StopAll();
+      showMgScreen("screenPuzzle");
+      initPuzzle();
+    }
+  }
+
+  $("#btnBriefingStart").addEventListener("click", startBriefingRound);
+
   function startRound1() {
+    soloCampaign = true;
     playerName = ($("#playerName").value || "").trim() || "Chiến sĩ Đổi Mới";
-    showMgScreen("screenB52");
-    initB52();
+    showRoundBriefing("b52");
   }
 
   function startRound2() {
     clearTimeout(b52AdvanceTimerId);
     b52AdvanceTimerId = null;
     b52StopAll();
-    showMgScreen("screenMaze");
-    initMaze();
+    showRoundBriefing("maze");
   }
 
   async function startRound3() {
-    if (roomClient) {
-      if (!roomClient.host) return;
+    if (isRoomCampaign()) {
       try {
         $("#mazeRankSummary").textContent = "Đang chuyển cả phòng sang Vòng 3…";
         await roomRequest(`/api/rooms/${roomClient.code}/advance`, "POST", { playerId: roomClient.playerId });
@@ -1235,9 +1737,7 @@
       }
       return;
     }
-    b52StopAll();
-    showMgScreen("screenPuzzle");
-    initPuzzle();
+    showRoundBriefing("puzzle");
   }
 
   $("#btnStartCampaign").addEventListener("click", startRound1);
