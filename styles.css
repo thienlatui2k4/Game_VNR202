@@ -1676,6 +1676,24 @@ body.room-create-page {
   text-align: center;
 }
 
+#b52SpeedValue.speed-boost-active {
+  color: #ff8a66;
+  text-shadow: 0 0 12px rgba(255, 105, 74, .45);
+}
+
+.maze-wait-turn {
+  margin-top: 12px;
+  min-height: 48px;
+  border: 1px solid rgba(244, 206, 125, .55);
+  background: linear-gradient(145deg, #55452f, #3d3427);
+  color: #fff0cf;
+}
+
+.maze-wait-turn:hover {
+  border-color: #f4ce7d;
+  background: linear-gradient(145deg, #705837, #51412b);
+}
+
 .dpad {
   display: grid;
   grid-template-columns: repeat(3, 56px);

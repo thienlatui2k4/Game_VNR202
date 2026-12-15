@@ -574,16 +574,18 @@
   $("#btnCloseMgModal").addEventListener("click", () => closeQuizModal(modalAnswered));
 
   // =========================================================================
-  // VÒNG 1: PHÒNG KHÔNG (3 PHÚT, 68 B-52, KHỞI ĐẦU 5 ĐẠN)
+  // VÒNG 1: PHÒNG KHÔNG (2 PHÚT, 68 B-52, KHỞI ĐẦU 5 ĐẠN)
   // =========================================================================
-  const B52_DURATION_SEC = 180;
+  const B52_DURATION_SEC = 120;
   const B52_TOTAL_PLANES = 68;
+  const B52_SPEEDUP_REMAINING = 40;
   const POINTS_PER_B52 = 20;
 
   let b52Down = 0;
   let b52Ammo = 5;
   let b52TimeLeft = B52_DURATION_SEC;
   let b52Over = false;
+  let b52SpeedBoostApplied = false;
   let b52AngleDeg = 90;
   let b52Planes = [];
   let b52FallingPlanes = [];
@@ -607,6 +609,7 @@
     b52Ammo = 5;
     b52TimeLeft = B52_DURATION_SEC;
     b52Over = false;
+    b52SpeedBoostApplied = false;
     clearTimeout(b52AdvanceTimerId);
     b52AngleDeg = 90;
     b52Planes = [];
@@ -645,7 +648,7 @@
     $("#b52WinOverlay h2").textContent = clearedAllPlanes ? "🎯 ĐÃ BẮN HẠ ĐỦ 68 B-52!" : "⏱️ HẾT GIỜ VÒNG 1!";
     $("#b52WinStats").textContent = clearedAllPlanes
       ? `Bạn đã bắn hạ đủ ${B52_TOTAL_PLANES} chiếc B-52, nhận ${totalPts.toLocaleString("vi-VN")} điểm. Đang chuyển sang Vòng 2...`
-      : `Hết 3 phút: bạn bắn rơi ${b52Down}/${B52_TOTAL_PLANES} chiếc B-52 (${totalPts.toLocaleString("vi-VN")} điểm). Đang chuyển sang Vòng 2...`;
+      : `Hết 2 phút: bạn bắn rơi ${b52Down}/${B52_TOTAL_PLANES} chiếc B-52 (${totalPts.toLocaleString("vi-VN")} điểm). Đang chuyển sang Vòng 2...`;
     $("#b52WinOverlay").classList.remove("hidden");
     if (isRoomCampaign()) {
       b52ProgressQueue
@@ -676,6 +679,9 @@
     $("#b52DownCount").textContent = `${b52Down}/${B52_TOTAL_PLANES}`;
     $("#b52Score").textContent = (b52Down * POINTS_PER_B52).toLocaleString("vi-VN");
     $("#b52AmmoCount").textContent = `${b52Ammo} 🚀`;
+    const remaining = B52_TOTAL_PLANES - b52Down;
+    $("#b52SpeedValue").textContent = b52SpeedBoostApplied ? "×2 · TĂNG TỐC" : `×1 · còn ${remaining} chiếc`;
+    $("#b52SpeedValue").classList.toggle("speed-boost-active", b52SpeedBoostApplied);
   }
 
   function publishB52Progress() {
@@ -692,7 +698,8 @@
     if (b52Down + b52Planes.length >= B52_TOTAL_PLANES) return;
     const dir = Math.random() < 0.5 ? 1 : -1;
     const y = 55 + Math.random() * 210;
-    const speed = (1.35 + Math.random() * 1.65) * dir;
+    const speedBoost = B52_TOTAL_PLANES - b52Down <= B52_SPEEDUP_REMAINING ? 2 : 1;
+    const speed = (1.35 + Math.random() * 1.65) * dir * speedBoost;
     const x = randomX ? 80 + Math.random() * 800 : dir === 1 ? 50 : 910;
     b52Planes.push({ x, y, speed, dir });
   }
@@ -828,6 +835,10 @@
               tilt: hit.dir * 0.25
             });
             b52Down++;
+            if (!b52SpeedBoostApplied && B52_TOTAL_PLANES - b52Down <= B52_SPEEDUP_REMAINING) {
+              b52SpeedBoostApplied = true;
+              b52Planes.forEach(plane => { plane.speed *= 2; });
+            }
             window.VNR202Audio?.effect("explosion");
             updateB52Hud();
             publishB52Progress();
@@ -1028,6 +1039,7 @@
   let mazeMap = [];
   let playerPos = { r: 1, c: 1 };
   let enemyPos = { r: 1, c: 1 };
+  let enemyPreviousPos = null;
   let enemyAppeared = false;
   let mazeSteps = 0;
   let mazeGatesOpened = 0;
@@ -1102,6 +1114,7 @@
     }
     // One pursuer waits at the entrance and only appears after five player steps.
     enemyPos = { r: 1, c: 1 };
+    enemyPreviousPos = null;
     enemyAppeared = false;
     // Spread quiz gates across the full tunnel route instead of clustering them.
     const gateRandom = makeMazeRandom((seed || 17) + 13579);
@@ -1140,7 +1153,7 @@
     $("#mazeBonusScore").textContent = "0";
     $("#mazeRoomScoreBox").classList.toggle("hidden", !isRoomCampaign());
     const chosenRole = getPlayerCharacter();
-    $("#mazeRoleHint").textContent = `Bạn điều khiển ${characterName(chosenRole)}; một lính Mỹ sẽ xuất hiện từ cầu thang sau 5 bước rồi truy đuổi. Tìm cửa thoát qua mê cung và các chốt câu hỏi.`;
+    $("#mazeRoleHint").textContent = `Bạn điều khiển ${characterName(chosenRole)}; một lính Mỹ xuất hiện từ cầu thang sau 5 bước rồi tuần tra lung tung. Dùng Space để đứng yên cho địch đi một bước.`;
     renderMaze();
     mazeTimerId = setInterval(() => {
       if (mazeOver || mazeEnding) return;
@@ -1247,27 +1260,26 @@
   function moveMazeEnemy() {
     if (!enemyAppeared) return;
     const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
-    const queue = [{ r: enemyPos.r, c: enemyPos.c, firstStep: null }];
-    const visited = new Set([`${enemyPos.r},${enemyPos.c}`]);
-    let chosen = null;
-    for (let i = 0; i < queue.length; i++) {
-      const cur = queue[i];
-      if (cur.r === playerPos.r && cur.c === playerPos.c) { chosen = cur.firstStep; break; }
-      for (const [dr, dc] of dirs) {
-        const nr = cur.r + dr, nc = cur.c + dc, key = `${nr},${nc}`;
-        if (nr >= 0 && nr < MAZE_SIZE && nc >= 0 && nc < MAZE_SIZE && mazeMap[nr][nc] !== 0 && !visited.has(key)) {
-          visited.add(key);
-          queue.push({ r: nr, c: nc, firstStep: cur.firstStep || { r: nr, c: nc } });
-        }
-      }
+    let options = dirs
+      .map(([dr, dc]) => ({ r: enemyPos.r + dr, c: enemyPos.c + dc }))
+      .filter(({ r, c }) => r >= 0 && r < MAZE_SIZE && c >= 0 && c < MAZE_SIZE && mazeMap[r][c] !== 0);
+    if (options.length > 1 && enemyPreviousPos) {
+      const forwardOptions = options.filter(pos => pos.r !== enemyPreviousPos.r || pos.c !== enemyPreviousPos.c);
+      if (forwardOptions.length) options = forwardOptions;
     }
-    if (chosen) enemyPos = chosen;
+    if (!options.length) return;
+    const next = options[Math.floor(Math.random() * options.length)];
+    enemyPreviousPos = { ...enemyPos };
+    enemyPos = next;
   }
 
   function advanceMazeEnemyAfterPlayerStep() {
     if (!enemyAppeared) {
       mazeMovesUntilEnemy--;
-      if (mazeMovesUntilEnemy <= 0) enemyAppeared = true;
+      if (mazeMovesUntilEnemy <= 0) {
+        enemyAppeared = true;
+        enemyPreviousPos = null;
+      }
     } else moveMazeEnemy();
   }
 
@@ -1305,6 +1317,7 @@
         mazeSteps = 0;
         enemyAppeared = false;
         enemyPos = { r: 1, c: 1 };
+        enemyPreviousPos = null;
         mazeMovesUntilEnemy = 5;
         $("#mazeRoleHint").textContent = `Bạn mất 1 mạng và quay lại đầu mê cung. Còn ${mazeLives} mạng; thời gian và ${mazeQuestionBonus} điểm thưởng câu hỏi được giữ lại.`;
         renderMaze();
@@ -1443,6 +1456,17 @@
   $$(".dpad-btn").forEach((btn) => {
     btn.addEventListener("click", () => attemptMazeMove(btn.dataset.dir));
   });
+  function skipMazeTurn() {
+    if (mazeOver || mazeEnding || !$("#mgQuizModal").classList.contains("hidden")) return;
+    if (!enemyAppeared) {
+      $("#mazeRoleHint").textContent = `Địch sẽ xuất hiện sau ${mazeMovesUntilEnemy} bước di chuyển nữa. Space chỉ bỏ lượt khi địch đã xuất hiện.`;
+      return;
+    }
+    moveMazeEnemy();
+    renderMaze();
+    checkMazeEnd();
+  }
+  $("#btnMazeWaitTurn").addEventListener("click", skipMazeTurn);
   $("#btnMazeReset").addEventListener("click", () => {
     const remaining = mazeTimeLeft;
     initMaze();
@@ -1669,18 +1693,18 @@
       round: "VÒNG 1 / 3 • PHÒNG KHÔNG",
       emblem: "🚀",
       title: "Bắn hạ máy bay B-52",
-      description: "Bảo vệ bầu trời trong 3 phút. Máy bay sẽ liên tục bay qua trận địa; hãy căn góc thật chuẩn và phối hợp trả lời câu hỏi để tiếp tục chiến đấu.",
+      description: "Bảo vệ bầu trời trong 2 phút. Máy bay sẽ liên tục bay qua trận địa; khi còn 40 chiếc, đội hình B-52 sẽ tăng tốc gấp đôi.",
       goal: "Bắn hạ càng nhiều trong tổng số 68 máy bay B-52 càng tốt.",
       controls: "Dùng thanh trượt hoặc phím ← → để chỉnh góc; nhấn Space hoặc bấm vào bầu trời để bắn.",
-      reward: "Mỗi máy bay bị hạ nhận 20 điểm. Trả lời đúng câu hỏi nạp thêm 5 quả đạn."
+      reward: "Mỗi máy bay bị hạ nhận 20 điểm. Trả lời đúng câu hỏi nạp thêm 5 quả đạn; 40 chiếc còn lại tăng tốc ×2."
     },
     maze: {
       round: "VÒNG 2 / 3 • ĐỊA ĐẠO",
       emblem: "🕳️",
       title: "Vượt địa đạo",
-      description: "Tìm đường qua mê cung địa đạo trước khi hết 3 phút. Một lính Mỹ bắt đầu truy đuổi sau 5 bước; bạn có 3 mạng.",
+      description: "Tìm đường qua mê cung địa đạo trước khi hết 3 phút. Một lính Mỹ xuất hiện sau 5 bước rồi tuần tra lung tung; bạn có 3 mạng.",
       goal: "Tìm lối thoát. Hết 3 mạng hoặc hết giờ thì chốt kết quả và chuyển sang vòng kế tiếp.",
-      controls: "Dùng W A S D, phím mũi tên hoặc các nút điều hướng trên màn hình.",
+      controls: "Dùng W A S D, phím mũi tên hoặc các nút điều hướng. Nhấn Space để đứng yên và cho địch tuần tra một bước.",
       reward: "Mỗi câu hỏi đúng ở chốt địa đạo cộng 100 điểm; điểm này vẫn được giữ khi hết mạng."
     },
     puzzle: {
@@ -1782,6 +1806,15 @@
     }
 
     if ($("#screenMaze").classList.contains("active")) {
+      if (e.code === "Space") {
+        const target = e.target;
+        const isInteractive = target instanceof Element && target.closest("button, input, select, textarea, a, [contenteditable='true']");
+        if (!isInteractive) {
+          e.preventDefault();
+          skipMazeTurn();
+        }
+        return;
+      }
       const mapKey = {
         ArrowUp: "up", w: "up", W: "up",
         ArrowDown: "down", s: "down", S: "down",

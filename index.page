@@ -96,8 +96,8 @@
                 <div class="mg-card static-card">
                   <div class="mg-icon">🚀</div>
                   <div class="mg-info">
-                    <div class="mg-title">Vòng 1: Phòng không (3 phút)</div>
-                    <div class="mg-desc">Đối mặt 68 máy bay B-52. Khởi đầu 5 tên lửa; trả lời đúng để nạp thêm đạn.</div>
+                    <div class="mg-title">Vòng 1: Phòng không (2 phút)</div>
+                    <div class="mg-desc">Đối mặt 68 máy bay B-52. Khi còn 40 chiếc, máy bay tăng tốc gấp đôi.</div>
                   </div>
                 </div>
 
@@ -129,7 +129,7 @@
               <ul class="rule-list">
                 <li>
                   <span class="rule-dot"></span>
-                  <span><strong>Vòng 1 (3 phút):</strong> Có <code>68 máy bay B-52</code>; khởi đầu <code>5 tên lửa</code>. Trả lời đúng để nạp <code>+5 tên lửa</code>.</span>
+                  <span><strong>Vòng 1 (2 phút):</strong> Có <code>68 máy bay B-52</code>; còn 40 chiếc thì tốc độ tăng <code>×2</code>. Khởi đầu <code>5 tên lửa</code>; trả lời đúng để nạp <code>+5 tên lửa</code>.</span>
                 </li>
                 <li>
                   <span class="rule-dot"></span>
@@ -174,18 +174,18 @@
     </section>
   </main>
 
-  <!-- SCREEN 4: VÒNG 1 - PHÒNG KHÔNG (3 PHÚT, 68 B-52) -->
+  <!-- SCREEN 4: VÒNG 1 - PHÒNG KHÔNG (2 PHÚT, 68 B-52) -->
   <main id="screenB52" class="screen">
     <section class="mg-shell">
       <div class="mg-topbar">
         <div>
-          <span class="badge badge-diff super_hard">VÒNG 1 / 3 • PHÒNG KHÔNG (3 PHÚT)</span>
+          <span class="badge badge-diff super_hard">VÒNG 1 / 3 • PHÒNG KHÔNG (2 PHÚT)</span>
           <h1 class="mg-heading">Bắn Hạ Máy Bay B52</h1>
         </div>
         <div class="mg-hud-pills">
           <div class="hud-pill">
             <span class="hud-label">Thời gian</span>
-            <span class="hud-value font-mono accent-gold" id="b52Timer">03:00</span>
+            <span class="hud-value font-mono accent-gold" id="b52Timer">02:00</span>
           </div>
           <div class="hud-pill">
             <span class="hud-label">B52 đã rơi</span>
@@ -198,6 +198,10 @@
           <div class="hud-pill">
             <span class="hud-label">Đạn còn</span>
             <span class="hud-value" id="b52AmmoCount">5 🚀</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">Tốc độ máy bay</span>
+            <span class="hud-value" id="b52SpeedValue">×1 · còn 68 chiếc</span>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="btnB52Reload">
             + Nạp Đạn (+5/câu đúng)
@@ -330,7 +334,8 @@
             <p class="empty-note" id="mazeRoleHint">Chọn nhân vật ở menu. Tìm cửa thoát qua mê cung trong khi đối phương truy đuổi phía sau.</p>
             <ul class="rule-list">
               <li><span class="rule-dot"></span><span><strong>Nhân vật:</strong> Chọn chiến sĩ Việt Nam hoặc lính Mỹ ở menu trước khi vào phòng.</span></li>
-              <li><span class="rule-dot"></span><span><strong>Truy binh:</strong> Một lính Mỹ xuất hiện từ cầu thang sau 5 bước. Bạn có 3 mạng; hết mạng hoặc hết 3 phút thì sang vòng kế tiếp.</span></li>
+              <li><span class="rule-dot"></span><span><strong>Truy binh:</strong> Một lính Mỹ xuất hiện từ cầu thang sau 5 bước rồi tuần tra trong đường hầm. Bạn có 3 mạng; hết mạng hoặc hết 3 phút thì sang vòng kế tiếp.</span></li>
+              <li><span class="rule-dot"></span><span><strong>Lén lút:</strong> Nhấn <code>Space</code> hoặc nút “Đứng yên · bỏ lượt” để giữ vị trí, cho địch di chuyển một bước.</span></li>
               <li><span class="rule-dot"></span><span><strong>❓ Ô câu hỏi:</strong> Trả lời <strong>ĐÚNG</strong> để mở chốt và nhận thêm <strong>100 điểm</strong>; trả lời sai thì chốt vẫn khóa.</span></li>
               <li><span class="rule-dot"></span><span><strong>Điểm thi đua:</strong> Về đích hạng nhất nhận <strong>1000 điểm</strong>; mỗi hạng kế tiếp giảm <strong>5 điểm</strong>.</span></li>
             </ul>
@@ -347,6 +352,7 @@
               <button type="button" class="dpad-btn" data-dir="right">▶</button>
             </div>
           </div>
+          <button type="button" class="btn btn-secondary btn-block maze-wait-turn" id="btnMazeWaitTurn">Đứng yên · bỏ lượt (Space)</button>
         </div>
       </div>
 
