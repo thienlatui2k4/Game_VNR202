@@ -578,7 +578,7 @@
   // =========================================================================
   const B52_DURATION_SEC = 120;
   const B52_TOTAL_PLANES = 68;
-  const B52_SPEEDUP_REMAINING = 40;
+  const B52_SPEEDUP_REMAINING = 20;
   const POINTS_PER_B52 = 20;
 
   let b52Down = 0;
@@ -1693,10 +1693,10 @@
       round: "VÒNG 1 / 3 • PHÒNG KHÔNG",
       emblem: "🚀",
       title: "Bắn hạ máy bay B-52",
-      description: "Bảo vệ bầu trời trong 2 phút. Máy bay sẽ liên tục bay qua trận địa; khi còn 40 chiếc, đội hình B-52 sẽ tăng tốc gấp đôi.",
+      description: "Bảo vệ bầu trời trong 2 phút. Máy bay sẽ liên tục bay qua trận địa; khi còn 20 chiếc, đội hình B-52 sẽ tăng tốc gấp đôi.",
       goal: "Bắn hạ càng nhiều trong tổng số 68 máy bay B-52 càng tốt.",
       controls: "Dùng thanh trượt hoặc phím ← → để chỉnh góc; nhấn Space hoặc bấm vào bầu trời để bắn.",
-      reward: "Mỗi máy bay bị hạ nhận 20 điểm. Trả lời đúng câu hỏi nạp thêm 5 quả đạn; 40 chiếc còn lại tăng tốc ×2."
+      reward: "Mỗi máy bay bị hạ nhận 20 điểm. Trả lời đúng câu hỏi nạp thêm 5 quả đạn; 20 chiếc còn lại tăng tốc ×2."
     },
     maze: {
       round: "VÒNG 2 / 3 • ĐỊA ĐẠO",

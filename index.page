@@ -97,7 +97,7 @@
                   <div class="mg-icon">🚀</div>
                   <div class="mg-info">
                     <div class="mg-title">Vòng 1: Phòng không (2 phút)</div>
-                    <div class="mg-desc">Đối mặt 68 máy bay B-52. Khi còn 40 chiếc, máy bay tăng tốc gấp đôi.</div>
+                    <div class="mg-desc">Đối mặt 68 máy bay B-52. Khi còn 20 chiếc, máy bay tăng tốc gấp đôi.</div>
                   </div>
                 </div>
 
@@ -129,7 +129,7 @@
               <ul class="rule-list">
                 <li>
                   <span class="rule-dot"></span>
-                  <span><strong>Vòng 1 (2 phút):</strong> Có <code>68 máy bay B-52</code>; còn 40 chiếc thì tốc độ tăng <code>×2</code>. Khởi đầu <code>5 tên lửa</code>; trả lời đúng để nạp <code>+5 tên lửa</code>.</span>
+                  <span><strong>Vòng 1 (2 phút):</strong> Có <code>68 máy bay B-52</code>; còn 20 chiếc thì tốc độ tăng <code>×2</code>. Khởi đầu <code>5 tên lửa</code>; trả lời đúng để nạp <code>+5 tên lửa</code>.</span>
                 </li>
                 <li>
                   <span class="rule-dot"></span>
