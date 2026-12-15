@@ -62,9 +62,9 @@
                     <label class="character-option" for="characterVN"><input type="radio" name="playerCharacter" id="characterVN" value="vn" checked /><span class="character-art vietnam">🪖</span><span><strong>Bộ đội Việt Nam</strong></span></label>
                     <label class="character-option" for="characterMedic"><input type="radio" name="playerCharacter" id="characterMedic" value="medic" /><span class="character-art vietnam">🩺</span><span><strong>Quân y Việt Nam</strong></span></label>
                     <label class="character-option" for="characterScout"><input type="radio" name="playerCharacter" id="characterScout" value="scout" /><span class="character-art vietnam">🧭</span><span><strong>Trinh sát Việt Nam</strong></span></label>
-                    <label class="character-option" for="characterUS"><input type="radio" name="playerCharacter" id="characterUS" value="us" /><span class="character-art american">🪖</span><span><strong>Lính Mỹ</strong></span></label>
-                    <label class="character-option" for="characterPilot"><input type="radio" name="playerCharacter" id="characterPilot" value="pilot" /><span class="character-art american">🧑‍✈️</span><span><strong>Phi công Mỹ</strong></span></label>
-                    <label class="character-option" for="characterMedicUS"><input type="radio" name="playerCharacter" id="characterMedicUS" value="medic-us" /><span class="character-art american">➕</span><span><strong>Quân y Mỹ</strong></span></label>
+                    <label class="character-option" for="characterEngineer"><input type="radio" name="playerCharacter" id="characterEngineer" value="engineer" /><span class="character-art vietnam">🛠️</span><span><strong>Công binh</strong></span></label>
+                    <label class="character-option" for="characterCourier"><input type="radio" name="playerCharacter" id="characterCourier" value="courier" /><span class="character-art vietnam">📯</span><span><strong>Chiến sĩ giao liên</strong></span></label>
+                    <label class="character-option" for="characterRadio"><input type="radio" name="playerCharacter" id="characterRadio" value="radio" /><span class="character-art vietnam">📻</span><span><strong>Chiến sĩ thông tin</strong></span></label>
                   </div>
                 </div>
               </div>

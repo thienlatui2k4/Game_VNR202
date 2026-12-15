@@ -28,11 +28,11 @@
   }
 
   function characterName(character) {
-    return ({ us: "Lính Mỹ", medic: "Quân y Việt Nam", scout: "Trinh sát Việt Nam", pilot: "Phi công Mỹ", "medic-us": "Quân y Mỹ" })[character] || "Bộ đội Việt Nam";
+    return ({ medic: "Quân y Việt Nam", scout: "Trinh sát Việt Nam", engineer: "Công binh", courier: "Chiến sĩ giao liên", radio: "Chiến sĩ thông tin" })[character] || "Bộ đội Việt Nam";
   }
 
   function characterAvatar(character) {
-    return ({ us: "🪖🇺🇸", medic: "🩺🇻🇳", scout: "🧭🇻🇳", pilot: "🧑‍✈️🇺🇸", "medic-us": "➕🇺🇸" })[character] || "🪖🇻🇳";
+    return ({ medic: "🩺🇻🇳", scout: "🧭🇻🇳", engineer: "🛠️🇻🇳", courier: "📯🇻🇳", radio: "📻🇻🇳" })[character] || "🪖🇻🇳";
   }
 
   // =========================================================================
@@ -48,7 +48,11 @@
 
   function backToLobby() {
     b52StopAll();
-    showMgScreen("screenLobby");
+    releaseRoomMembership().then(left => {
+      if (!left) return;
+      showMgScreen("screenLobby");
+      if (window.location.search) history.replaceState({}, "", "/");
+    });
   }
 
   $("#btnHome").addEventListener("click", backToLobby);
@@ -109,6 +113,37 @@
   function rememberRoom() {
     if (roomClient) sessionStorage.setItem("vnr202_room", JSON.stringify(roomClient));
     else sessionStorage.removeItem("vnr202_room");
+  }
+
+  async function releaseRoomMembership() {
+    if (!roomClient) return true;
+    const oldRoom = roomClient;
+    try {
+      const action = oldRoom.host ? "close" : "leave";
+      await roomRequest(`/api/rooms/${oldRoom.code}/${action}`, "POST", { playerId: oldRoom.playerId });
+    } catch (error) {
+      if (error.message !== "Phòng đã đóng hoặc không tồn tại.") {
+        $("#roomLobbyMessage").textContent = error.message;
+        return false;
+      }
+    }
+    clearInterval(roomPollId);
+    clearInterval(mazeTimerId);
+    clearTimeout(mazeShotTimerId);
+    clearInterval(puzzleTimerId);
+    roomPollId = mazeTimerId = mazeShotTimerId = puzzleTimerId = null;
+    roomEvents?.close();
+    roomEvents = null;
+    roomClient = null;
+    roomLastStage = null;
+    rememberRoom();
+    $("#roomLobbyCard").classList.add("hidden");
+    $(".player-entry-fields").classList.remove("hidden");
+    $("#characterChoiceGroup").classList.add("hidden");
+    $("#btnCheckRoom").classList.remove("hidden");
+    $("#btnJoinRoom").classList.add("hidden");
+    $("#roomCodeInput").value = "";
+    return true;
   }
 
   function attachRoom(snapshot) {
@@ -183,8 +218,9 @@
       ? `Chủ phòng đã kết thúc trò chơi · ${snapshot.players.length} người chơi · Top 3 đã chốt.`
       : `${finished}/${snapshot.players.length} người đã hoàn thành 3 vòng · bảng xếp hạng đang cập nhật trực tiếp.`;
     const me = snapshot.players.find(player => player.id === snapshot.playerId);
+    const myRank = sorted.findIndex(player => player.id === snapshot.playerId) + 1;
     $("#roomResultsSummary").textContent = me
-      ? `Điểm của bạn: Vòng 1 ${me.b52?.points || 0}đ · Vòng 2 ${me.maze?.points || 0}đ · Vòng 3 ${me.puzzle?.points || 0}đ · Tổng ${me.score || 0} điểm.`
+      ? `Bạn xếp hạng #${myRank} / ${sorted.length} người chơi · Vòng 1 ${me.b52?.points || me.b52Progress?.points || 0}đ · Vòng 2 ${me.maze?.points || 0}đ · Vòng 3 ${me.puzzle?.points || 0}đ · Tổng ${me.score || 0} điểm.`
       : "";
     $("#roomResultsTitle").textContent = snapshot.ended ? "🏆 Bảng xếp hạng cuối cùng" : "🎉 Bạn đã hoàn thành 3 vòng!";
   }
@@ -386,29 +422,7 @@
   });
   $("#btnLeaveRoom").addEventListener("click", async () => {
     if (!roomClient) return;
-    const oldRoom = roomClient;
-    try {
-      const action = oldRoom.host ? "close" : "leave";
-      await roomRequest(`/api/rooms/${oldRoom.code}/${action}`, "POST", { playerId: oldRoom.playerId });
-    } catch (error) {
-      if (error.message !== "Phòng đã đóng hoặc không tồn tại.") {
-        $("#roomLobbyMessage").textContent = error.message;
-        return;
-      }
-    }
-    clearInterval(roomPollId);
-    roomPollId = null;
-    roomEvents?.close();
-    roomEvents = null;
-    roomClient = null;
-    roomLastStage = null;
-    rememberRoom();
-    $("#roomLobbyCard").classList.add("hidden");
-    $(".player-entry-fields").classList.remove("hidden");
-    $("#characterChoiceGroup").classList.add("hidden");
-    $("#btnCheckRoom").classList.remove("hidden");
-    $("#btnJoinRoom").classList.add("hidden");
-    $("#roomCodeInput").value = "";
+    if (!await releaseRoomMembership()) return;
     $("#roomLobbyMessage").textContent = "Đã thoát phòng. Nhập mã mới để tham gia phòng khác.";
     $("#roomCodeInput").focus();
   });

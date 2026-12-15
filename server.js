@@ -174,7 +174,7 @@ const server = http.createServer(async (req, res) => {
       room.players.set(id, {
         id,
         name: String(body.name || "Chiến sĩ").trim().slice(0, 32) || "Chiến sĩ",
-        character: ["vn", "medic", "scout", "us", "pilot", "medic-us"].includes(body.character) ? body.character : "vn",
+        character: ["vn", "medic", "scout", "engineer", "courier", "radio"].includes(body.character) ? body.character : "vn",
         score: 0,
         b52: null,
         maze: null,
@@ -240,7 +240,10 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { closed: true });
       }
       if (actorId === room.hostId) return sendJson(res, 403, { error: "Chủ phòng hãy đóng phòng từ trang tạo phòng." });
-      if (!room.players.delete(actorId)) return sendJson(res, 403, { error: "Người chơi không thuộc phòng này." });
+      if (!room.players.has(actorId)) return sendJson(res, 403, { error: "Người chơi không thuộc phòng này." });
+      // Keep final scores visible to the host and the rest of the room after a player
+      // leaves the results screen; only remove active-game participants.
+      if (!room.ended) room.players.delete(actorId);
       room.updatedAt = Date.now();
       broadcastRoom(room);
       return sendJson(res, 200, { left: true });
