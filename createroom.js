@@ -82,12 +82,12 @@
       ? players.map(player => `<li class="room-player-entry"><span class="room-avatar">${player.character === "us" || player.character === "pilot" || player.character === "medic-us" ? "🪖🇺🇸" : "🪖🇻🇳"}</span><span><strong>${escapeHtml(player.name)}</strong><br><small>${escapeHtml(({ medic: "Quân y Việt Nam", scout: "Trinh sát Việt Nam", us: "Lính Mỹ", pilot: "Phi công Mỹ", "medic-us": "Quân y Mỹ" })[player.character] || "Bộ đội Việt Nam")}</small></span><span>✓</span></li>`).join("")
       : `<li class="room-player-entry">Chưa có người chơi. Mời mọi người quét QR hoặc nhập mã.</li>`;
     $("#hostRoomBoard").innerHTML = players.length
-      ? players.map((player, index) => `<div class="room-rank-row"><strong>#${index + 1}</strong><span>${escapeHtml(player.name)}<br><small>${progressName[player.currentStage] || "Đang chơi"}${player.b52Progress ? ` · ${player.b52Progress.down}/68 B-52` : player.b52 ? ` · ${player.b52.down}/68 B-52` : ""}</small><br><small>V1 ${player.b52?.points || player.b52Progress?.points || 0}đ · V2 ${player.maze?.points || 0}đ · V3 ${player.puzzle?.points || 0}đ</small></span><span class="room-rank-points">Tổng ${player.score || 0} điểm</span></div>`).join("")
+      ? players.map((player, index) => `<div class="room-rank-row"><strong>#${index + 1}</strong><span>${escapeHtml(player.name)}<br><small>${snapshot.ended ? "Đã kết thúc" : progressName[player.currentStage] || "Đang chơi"}${player.b52Progress ? ` · ${player.b52Progress.down}/68 B-52` : player.b52 ? ` · ${player.b52.down}/68 B-52` : ""}</small><br><small>V1 ${player.b52?.points || player.b52Progress?.points || 0}đ · V2 ${player.maze?.points || 0}đ · V3 ${player.puzzle?.points || 0}đ</small></span><span class="room-rank-points">Tổng ${player.score || 0} điểm</span></div>`).join("")
       : `<p class="empty-note">Chưa có người chơi để xếp hạng.</p>`;
     const hasFinishedCampaign = Boolean(snapshot.ended);
     const everyoneFinished = players.length > 0 && players.every(player => player.currentStage === "done");
     $("#hostWinners").classList.toggle("hidden", !hasFinishedCampaign);
-    $("#btnEndHostRoom").classList.toggle("hidden", snapshot.stage !== "done" || !everyoneFinished || snapshot.ended);
+    $("#btnEndHostRoom").classList.toggle("hidden", snapshot.stage === "lobby" || snapshot.ended);
     if (hasFinishedCampaign) {
       const podium = players.slice(0, 3);
       const medals = ["🥇", "🥈", "🥉"];
@@ -181,15 +181,15 @@
     if (!hostRoom) return;
     const button = $("#btnEndHostRoom");
     button.disabled = true;
-    button.textContent = "Đang chốt bảng xếp hạng…";
+    button.textContent = "Đang kết thúc trò chơi…";
     try {
       const snapshot = await request(`/api/rooms/${hostRoom.code}/end`, "POST", { playerId: hostRoom.playerId });
       await renderRoom(snapshot);
-      $("#createRoomMessage").textContent = "Đã kết thúc trò chơi và chốt Top 3 xuất sắc.";
+      $("#createRoomMessage").textContent = "Đã kết thúc trò chơi cho cả phòng và chốt bảng xếp hạng.";
     } catch (error) {
       $("#hostRoomStatus").textContent = error.message;
       button.disabled = false;
-      button.textContent = "Kết thúc trò chơi";
+      button.textContent = "Kết thúc trò chơi ngay";
     }
   });
 

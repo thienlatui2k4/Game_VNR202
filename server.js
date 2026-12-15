@@ -60,14 +60,14 @@ function roomSnapshot(room, playerId) {
     stage: room.stage,
     ended: Boolean(room.ended),
     seed: room.seed,
-    playerStage: room.stage === "lobby" ? "lobby" : (player ? nextPlayerStage(player) : room.stage),
+    playerStage: room.ended ? "done" : room.stage === "lobby" ? "lobby" : (player ? nextPlayerStage(player) : room.stage),
     leaderboard: [...room.players.values()].map(player => ({ id: player.id, name: player.name, score: player.score, b52: player.b52 || player.b52Progress, maze: player.maze, puzzle: player.puzzle })),
     players: [...room.players.values()].map(player => ({
       id: player.id,
       name: player.name,
       character: player.character,
       score: player.score,
-      currentStage: room.stage === "lobby" ? "lobby" : nextPlayerStage(player),
+      currentStage: room.ended ? "done" : room.stage === "lobby" ? "lobby" : nextPlayerStage(player),
       b52: player.b52 || player.b52Progress,
       maze: player.maze,
       puzzle: player.puzzle
@@ -272,6 +272,10 @@ const server = http.createServer(async (req, res) => {
       const player = room.players.get(actorId);
       const action = actionMatch[2];
 
+      if (room.ended && !["replay", "close"].includes(action)) {
+        return sendJson(res, 409, { error: "Trò chơi đã được chủ phòng kết thúc." });
+      }
+
       if (action === "restart-player") {
         if (!player) return sendJson(res, 403, { error: "Chỉ người chơi mới có thể bắt đầu lại lượt của mình." });
         if (room.ended) return sendJson(res, 409, { error: "Trò chơi đã được chủ phòng kết thúc." });
@@ -310,8 +314,9 @@ const server = http.createServer(async (req, res) => {
         room.stage = "b52";
       } else if (action === "end") {
         if (actorId !== room.hostId) return sendJson(res, 403, { error: "Chỉ chủ phòng mới được kết thúc trò chơi." });
-        if (room.stage !== "done" || ![...room.players.values()].every(item => nextPlayerStage(item) === "done")) return sendJson(res, 409, { error: "Đợi tất cả người chơi hoàn thành vòng 3 rồi mới chốt Top 3." });
+        if (room.stage === "lobby") return sendJson(res, 409, { error: "Chỉ có thể kết thúc sau khi trò chơi đã bắt đầu." });
         room.ended = true;
+        room.stage = "done";
       } else if (action === "advance") {
         return sendJson(res, 403, { error: "Chủ phòng chỉ theo dõi bảng xếp hạng; vòng tiếp theo tự mở khi mọi người hoàn thành." });
       } else if (action === "progress") {

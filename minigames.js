@@ -165,7 +165,7 @@
       const mazeRoundPoints = player.maze?.points || 0;
       const puzzleRoundPoints = player.puzzle?.points || 0;
       const progress = ({ lobby: "Đang chờ", b52: "Đang chơi vòng 1", maze: "Đang chơi vòng 2", puzzle: "Đang chơi vòng 3", done: "Đã xong 3 vòng" })[player.currentStage] || "Đang chơi";
-      const roundLabel = `${progress} · ${phase}${stageResult?.rank ? ` • hạng vòng ${stageResult.rank}` : ""}`;
+      const roundLabel = `${snapshot.ended ? "Đã kết thúc" : progress} · ${phase}${stageResult?.rank ? ` • hạng vòng ${stageResult.rank}` : ""}`;
       return `<div class="room-rank-row ${player.id === snapshot.playerId ? "is-me" : ""}"><strong>#${index + 1}</strong><span>${escapeHtml(player.name)}<br><small>${roundLabel}</small><br><small>V1 ${b52Points}đ · V2 ${mazeRoundPoints}đ · V3 ${puzzleRoundPoints}đ</small></span><span class="room-rank-points">Tổng ${player.score || 0} điểm</span></div>`;
     }).join("");
   }
@@ -176,7 +176,7 @@
     const sorted = [...snapshot.players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "vi"));
     const stageNames = ({ lobby: "Đang chờ", b52: "Đang chơi vòng 1", maze: "Đang chơi vòng 2", puzzle: "Đang chơi vòng 3", done: "Đã xong 3 vòng" });
     board.innerHTML = sorted.length
-      ? sorted.map((player, index) => `<div class="room-rank-row ${player.id === snapshot.playerId ? "is-me" : ""} ${index < 3 && snapshot.ended ? "is-podium" : ""}"><strong>#${index + 1}</strong><span><b>${escapeHtml(player.name)}</b><br><small>${stageNames[player.currentStage] || "Đang chơi"}${player.b52Progress ? ` · ${player.b52Progress.down}/68 B-52` : ""}</small><br><small>Vòng 1 ${player.b52?.points || player.b52Progress?.points || 0}đ · Vòng 2 ${player.maze?.points || 0}đ · Vòng 3 ${player.puzzle?.points || 0}đ</small></span><span class="room-rank-points">${player.score || 0} điểm</span></div>`).join("")
+      ? sorted.map((player, index) => `<div class="room-rank-row ${player.id === snapshot.playerId ? "is-me" : ""} ${index < 3 && snapshot.ended ? "is-podium" : ""}"><strong>#${index + 1}</strong><span><b>${escapeHtml(player.name)}</b><br><small>${snapshot.ended ? "Đã kết thúc" : stageNames[player.currentStage] || "Đang chơi"}${player.b52Progress ? ` · ${player.b52Progress.down}/68 B-52` : ""}</small><br><small>Vòng 1 ${player.b52?.points || player.b52Progress?.points || 0}đ · Vòng 2 ${player.maze?.points || 0}đ · Vòng 3 ${player.puzzle?.points || 0}đ</small></span><span class="room-rank-points">${player.score || 0} điểm</span></div>`).join("")
       : `<p class="empty-note">Chưa có người chơi trong phòng.</p>`;
     const finished = snapshot.players.filter(player => player.currentStage === "done").length;
     $("#roomResultsStatus").textContent = snapshot.ended
