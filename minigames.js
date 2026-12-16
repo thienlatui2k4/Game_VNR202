@@ -510,7 +510,7 @@
           $("#mgFeedbackHeader").className = "feedback-header is-wrong";
           $("#mgFeedbackStatus").textContent = "⌛ Hết giờ!";
           $("#mgFeedbackReward").textContent = "Chốt vẫn khóa";
-          $("#mgFeedbackExplain").textContent = q.explanation + " Hết thời gian trả lời nên chốt vẫn khóa; lính chỉ di chuyển khi bạn di chuyển.";
+          $("#mgFeedbackExplain").textContent = q.explanation + " Hết thời gian trả lời nên chốt vẫn khóa; ngoài lượt đi, bạn có thể nhấn Space để địch di chuyển khi mình đứng yên.";
           $("#mgFeedbackSource").textContent = "Nguồn: " + q.source;
           $("#mgFeedbackPanel").dataset.ok = "0";
           $("#mgFeedbackPanel").classList.remove("hidden");
@@ -627,7 +627,6 @@
 
     b52TimerId = setInterval(() => {
       if (b52Over) return;
-      if (!$("#mgQuizModal").classList.contains("hidden")) return; // Tạm dừng khi đang đọc câu hỏi
       b52TimeLeft--;
       updateB52Hud();
       if (b52TimeLeft <= 0) {
@@ -640,6 +639,7 @@
 
   function finishB52Round() {
     b52Over = true;
+    if (!$("#mgQuizModal").classList.contains("hidden")) closeQuizModal(false);
     window.VNR202Audio?.effect("win");
     clearInterval(b52TimerId);
     b52TimerId = null;
@@ -1421,7 +1421,7 @@
     if (targetVal === 2) {
       openQuizModal({
         title: "Chốt chặn Địa đạo!",
-        sub: "Trả lời ĐÚNG để mở đường đi tiếp và nhận 100 điểm. Trả lời SAI thì chốt vẫn khóa; lính chỉ di chuyển khi bạn bước đi.",
+        sub: "Trả lời ĐÚNG để mở đường đi tiếp và nhận 100 điểm. Trả lời SAI thì chốt vẫn khóa; đồng hồ vòng chơi vẫn chạy trong lúc trả lời.",
         rewardLabel: "Mở khóa đường hầm 🔓 +100 điểm",
         seconds: 15,
         onComplete: (ok) => {
