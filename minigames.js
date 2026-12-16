@@ -1029,7 +1029,15 @@
 
   $("#btnB52Fire").addEventListener("click", fireMissile);
   $("#btnB52Reload").addEventListener("click", openB52ReloadQuiz);
-  $("#btnB52Restart").addEventListener("click", initB52);
+  $("#btnB52Restart").addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (roomClient) return;
+    soloCampaign = true;
+    if (!$("#mgQuizModal").classList.contains("hidden")) closeQuizModal(false);
+    showMgScreen("screenB52");
+    initB52();
+  });
 
   // =========================================================================
   // VÒNG 2: ĐỊA ĐẠO (MÊ CUNG 17x17)
