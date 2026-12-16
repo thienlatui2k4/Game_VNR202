@@ -1286,6 +1286,8 @@
   function enemyHasLineOfFire() {
     if (!enemyAppeared) return null;
     if (enemyPos.r === playerPos.r) {
+      const distance = Math.abs(playerPos.c - enemyPos.c);
+      if (distance === 0 || distance > 2) return null;
       const step = Math.sign(playerPos.c - enemyPos.c);
       for (let c = enemyPos.c + step; c !== playerPos.c; c += step) {
         if (mazeMap[enemyPos.r][c] === 0 || mazeMap[enemyPos.r][c] === 2) return null;
@@ -1293,6 +1295,8 @@
       return enemyPos;
     }
     if (enemyPos.c === playerPos.c) {
+      const distance = Math.abs(playerPos.r - enemyPos.r);
+      if (distance === 0 || distance > 2) return null;
       const step = Math.sign(playerPos.r - enemyPos.r);
       for (let r = enemyPos.r + step; r !== playerPos.r; r += step) {
         if (mazeMap[r][enemyPos.c] === 0 || mazeMap[r][enemyPos.c] === 2) return null;
