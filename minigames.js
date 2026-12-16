@@ -1473,7 +1473,14 @@
     mazeTimeLeft = remaining;
     $("#mazeTimer").textContent = formatMMSS(mazeTimeLeft);
   });
-  $("#btnMazePlayAgain").addEventListener("click", initMaze);
+  $("#btnMazePlayAgain").addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (isRoomCampaign()) return;
+    if (!$("#mgQuizModal").classList.contains("hidden")) closeQuizModal(false);
+    showMgScreen("screenMaze");
+    initMaze(roomClient?.seed || Math.floor(Math.random() * 0xffffffff));
+  });
 
   // =========================================================================
   // VÒNG 3: GHÉP HÌNH 3x3 & ĐOÁN TÊN ẢNH
