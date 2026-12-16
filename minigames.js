@@ -1433,15 +1433,15 @@
     if (targetVal === 2) {
       openQuizModal({
         title: "Chốt chặn Địa đạo!",
-        sub: "Trả lời ĐÚNG để mở đường đi tiếp và nhận 100 điểm. Trả lời SAI thì chốt vẫn khóa; đồng hồ vòng chơi vẫn chạy trong lúc trả lời.",
-        rewardLabel: "Mở khóa đường hầm 🔓 +100 điểm",
+        sub: "Trả lời ĐÚNG để mở đường đi tiếp và nhận 50 điểm. Trả lời SAI thì chốt vẫn khóa; đồng hồ vòng chơi vẫn chạy trong lúc trả lời.",
+        rewardLabel: "Mở khóa đường hầm 🔓 +50 điểm",
         seconds: 15,
         onComplete: (ok) => {
           if (ok) {
             window.VNR202Audio?.effect("gate");
             mazeMap[nr][nc] = 1;
             mazeGatesOpened++;
-            mazeQuestionBonus += 100;
+            mazeQuestionBonus += 50;
             updateMazeLifeHud();
             playerPos = { r: nr, c: nc };
             mazeSteps++;
@@ -1722,9 +1722,9 @@
       emblem: "🕳️",
       title: "Vượt địa đạo",
       description: "Tìm đường qua mê cung địa đạo trước khi hết 3 phút. Một lính Mỹ xuất hiện sau 5 bước rồi tuần tra lung tung; bạn có 3 mạng.",
-      goal: "Tìm lối thoát. Hết 3 mạng hoặc hết giờ thì chốt kết quả và chuyển sang vòng kế tiếp.",
+      goal: "Tìm lối thoát. Người về đích đầu tiên nhận 1000 điểm; mỗi thứ hạng sau giảm 5 điểm.",
       controls: "Dùng W A S D, phím mũi tên hoặc các nút điều hướng. Nhấn Space để đứng yên và cho địch tuần tra một bước.",
-      reward: "Mỗi câu hỏi đúng ở chốt địa đạo cộng 100 điểm; điểm này vẫn được giữ khi hết mạng."
+      reward: "Mỗi ô câu hỏi trả lời đúng cộng 50 điểm; điểm thưởng được giữ khi hết mạng."
     },
     puzzle: {
       round: "VÒNG 3 / 3 • GIẢI MÃ LỊCH SỬ",

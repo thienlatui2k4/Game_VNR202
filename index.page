@@ -336,8 +336,8 @@
               <li><span class="rule-dot"></span><span><strong>Nhân vật:</strong> Chọn chiến sĩ Việt Nam hoặc lính Mỹ ở menu trước khi vào phòng.</span></li>
               <li><span class="rule-dot"></span><span><strong>Truy binh:</strong> Một lính Mỹ xuất hiện từ cầu thang sau 5 bước rồi tuần tra trong đường hầm. Bạn có 3 mạng; hết mạng hoặc hết 3 phút thì sang vòng kế tiếp.</span></li>
               <li><span class="rule-dot"></span><span><strong>Lén lút:</strong> Nhấn <code>Space</code> hoặc nút “Đứng yên · bỏ lượt” để giữ vị trí, cho địch di chuyển một bước.</span></li>
-              <li><span class="rule-dot"></span><span><strong>❓ Ô câu hỏi:</strong> Trả lời <strong>ĐÚNG</strong> để mở chốt và nhận thêm <strong>100 điểm</strong>; trả lời sai thì chốt vẫn khóa.</span></li>
-              <li><span class="rule-dot"></span><span><strong>Điểm thi đua:</strong> Về đích hạng nhất nhận <strong>1000 điểm</strong>; mỗi hạng kế tiếp giảm <strong>5 điểm</strong>.</span></li>
+              <li><span class="rule-dot"></span><span><strong>❓ Ô câu hỏi:</strong> Mỗi ô trả lời <strong>ĐÚNG</strong> được mở chốt và cộng <strong>50 điểm</strong>; trả lời sai thì chốt vẫn khóa.</span></li>
+              <li><span class="rule-dot"></span><span><strong>Điểm thi đua:</strong> Người về đích đầu tiên nhận <strong>1000 điểm</strong>; mỗi thứ hạng tiếp theo giảm <strong>5 điểm</strong>.</span></li>
             </ul>
           </div>
 
